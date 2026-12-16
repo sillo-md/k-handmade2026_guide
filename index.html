@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-핸드메이드페어 2026 뜨개 부스 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16110f);--ink:light-dark(#1d1716,#f3ece9);--mute:light-dark(#6b605d,#b3a7a3);--line:light-dark(#e8dfdc,#3a302d);--red:#d7263d;--redsoft:light-dark(#fde3e6,#4a1c23);--blue:light-dark(#1f5fa8,#8fbaf0);--card:light-dark(#faf6f5,#221a18);--cell:light-dark(#ece6e4,#2e2624);--sheet:light-dark(#fff,#1d1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Noto Sans KR",sans-serif;font-weight:900;line-height:1.15;margin:0;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(max-width:999px){
+body header .wrap{padding-top:14px;padding-bottom:14px;gap:6px}
+body header h1{font-size:18px}
+body header p{font-size:14px;margin-top:2px}
+body .maker{margin-top:8px;min-height:36px;font-size:14px;padding:4px 12px 4px 9px}
+body .facts{gap:0;font-size:13px;opacity:.95}
+body .facts span{background:none;padding:0;font-size:13px}
+body .facts span+span::before{content:"·";margin:0 6px}
+body .bar .wrap{padding-top:8px;padding-bottom:8px;gap:6px}
+body .sbox input{height:44px}
+body .chips button{height:34px}
+body .mapsec{padding-top:10px}
+body .mapbox{height:auto!important;aspect-ratio:1072/880;max-height:70vh}
+body .zoom{top:auto;bottom:8px;right:8px;grid-auto-flow:column}
+body .zoom button{width:40px;height:40px;font-size:20px}
+body .hint{top:8px;bottom:auto;left:8px;font-size:12px;padding:3px 8px}
+body .legend{font-size:12px;gap:4px 12px}
+body .tabs{position:sticky;top:var(--barH,100px);z-index:4;margin-top:10px;box-shadow:0 6px 12px -8px rgba(0,0,0,.25);background:var(--bg)}
+html{scroll-padding-top:calc(var(--barH,100px) + 60px)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff}
+header .wrap{padding-top:22px;padding-bottom:18px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:18px}
+header p{margin:4px 0 0;font-size:15px;opacity:.92}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.maker{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#fff;color:var(--red);font-weight:700;border-radius:99px;padding:6px 14px 6px 10px;text-decoration:none;font-size:15px;min-height:40px}
+.maker svg{flex:none}
+</style>
+<header><div class="wrap">
+  <div><h1>뜨개인을 위한 핸드메이드페어 지도</h1>
+  <p>K-핸드메이드페어 2026 서울 뜨개 부스 모음 · 지도에서 부스 선택 또는 이름·번호 검색</p>
+  <a class="maker" href="https://www.instagram.com/sillo.md/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>제작 @sillo.md</a></div>
+  <div class="facts"><span>12.17(목)–20(일)</span><span>11:00–18:00 · 입장 마감 17:30</span><span>코엑스 1층 B홀</span></div>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-top:10px;padding-bottom:10px;display:grid;gap:8px}
+.sbox{position:relative}
+.sbox input{width:100%;height:46px;border:2px solid var(--ink);border-radius:12px;padding:0 14px 0 40px;font-size:16px;background:var(--bg)}
+.sbox svg{position:absolute;left:12px;top:13px}
+.sug{position:absolute;left:0;right:0;top:50px;background:var(--sheet);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:320px;overflow:auto;display:none;z-index:6}
+.sug button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:11px 14px;border-bottom:1px solid var(--line);align-items:center}
+.sug button:hover,.sug button.on{background:var(--redsoft)}
+.sug b{font-weight:700;color:var(--red);width:52px;flex:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 14px;height:36px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<div class="bar"><div class="wrap">
+  <div class="sbox">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="부스 번호나 이름 (예: C-01, 한나얀)" autocomplete="off" aria-label="부스 검색">
+    <div class="sug" id="sug" role="listbox"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</div></div>
+
+<style>
+.layout{display:grid;gap:4px 20px;grid-template-columns:minmax(0,1fr)}
+.layout .wrap{padding:0;max-width:none}
+.layout .panel{padding:14px 0 8px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:12px}
+.tabs button{height:40px;border:0;border-radius:10px;background:none;font-weight:700;font-size:13px;white-space:nowrap;padding:0 4px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+@media(min-width:1000px){.layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.mapcol{position:sticky;top:calc(var(--barH,110px) + 12px)}.mapcol .mapbox{height:calc(100vh - 190px);max-height:none}.side .tabs{margin-top:14px}.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap layout">
+<div class="mapcol">
+<style>
+.mapsec{padding:14px 0 6px}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);height:clamp(380px,100vw,620px);max-height:72vh;touch-action:none}
+#map{width:100%;height:100%;display:block;cursor:grab;user-select:none}
+#map.drag{cursor:grabbing}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--sheet);font-size:22px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.hint{position:absolute;left:10px;bottom:10px;font-size:13px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:5px 10px;color:var(--mute);pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.cell{fill:var(--cell)}
+.blk{fill:none}
+.lab{font:700 15px "Noto Sans KR",sans-serif;fill:var(--mute)}
+.zone{font:700 15px "Noto Sans KR",sans-serif}
+.mk{cursor:pointer}
+.mk rect{fill:var(--red);stroke:var(--bg);stroke-width:1.5}
+.mk text{font:700 9.5px "Noto Sans KR",sans-serif;fill:#fff;pointer-events:none}
+.mk.dim{opacity:.18;pointer-events:none}
+.mk.fav rect{fill:#7b4fd6}
+.mk.hit rect{stroke:var(--ink);stroke-width:3}
+.pulse{fill:none;stroke:var(--red);stroke-width:3;animation:pl 1.4s ease-out infinite}
+@keyframes pl{from{r:8;opacity:1}to{r:34;opacity:0}}
+</style>
+<section class="mapsec"><div class="wrap">
+  <div class="mapbox" id="mapbox">
+    <svg id="map" viewBox="0 0 1252 888" role="img" aria-label="코엑스 B홀 배치도와 뜨개 부스 위치"></svg>
+    <div class="zoom"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zreset" aria-label="전체 보기" style="font-size:14px">전체</button></div>
+    <div class="hint" id="hint">두 손가락 확대 · 빨간 칸 선택</div>
+  </div>
+  <div class="legend"><span><i style="background:var(--red)"></i>뜨개 부스</span><span><i style="background:#7b4fd6"></i>찜한 부스</span><span><i style="background:var(--cell)"></i>다른 부스</span><span><i style="background:#8fbf8a"></i>K-핸드 특별 주제관</span><span><i style="background:#f3a74f"></i>체험 클래스</span><span><i style="background:#83cfeb"></i>특별 기획전 「Welcome to 핸국」</span></div>
+</div></section>
+</div>
+<div class="side">
+<div class="tabs" role="tablist" aria-label="보기 선택"><button type="button" role="tab" aria-selected="true" aria-controls="p-list" data-t="p-list">부스 목록</button><button type="button" role="tab" aria-selected="false" aria-controls="p-route" data-t="p-route">동선 짜기</button><button type="button" role="tab" aria-selected="false" aria-controls="p-ev" data-t="p-ev">공동 이벤트</button></div>
+<style>
+.list{padding:22px 0 10px}
+.lhead{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.lhead span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;margin-top:6px}
+.bc{display:grid;grid-template-columns:64px 1fr;gap:12px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;align-items:start}
+.bc:hover{border-color:var(--red)}
+.no{font-weight:900;font-size:16px;color:var(--red);line-height:1.1}
+.bc h3{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:16px}
+.bc p{margin:3px 0 0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tagrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font-size:12px;border-radius:99px;padding:1px 8px;background:var(--bg);border:1px solid var(--line)}
+.tag.hot{background:var(--red);color:#fff;border-color:var(--red)}
+.empty{color:var(--mute);padding:20px 0}
+footer{color:var(--mute);font-size:14px;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:24px}
+footer p{margin:0 0 6px}
+</style>
+<section class="list panel" id="p-list" role="tabpanel"><div class="wrap">
+  <div class="lhead"><h2 id="ltitle">뜨개 부스 전체</h2><span id="count"></span></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+<style>
+.route{padding:18px 0 4px}
+.route h2{font-size:17px;margin-bottom:4px}
+.route .sub{margin:0 0 12px;color:var(--mute);font-size:15px}
+.rgrid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.rbox{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.rbox label.lb{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.rbox select{width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px;padding:0 10px}
+.rtools{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px;align-items:center}
+.rtools b{font-size:14px;margin-right:auto}
+.sm{height:36px;border-radius:99px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:13px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;max-height:260px;overflow:auto;padding:2px}
+.picks label{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px 8px;border-radius:8px;background:var(--bg);min-height:40px}
+.picks input{width:18px;height:18px;accent-color:var(--red);flex:none}
+.picks span b{color:var(--red);margin-right:4px;white-space:nowrap}
+.go2{width:100%;height:50px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;margin-top:12px}
+.rres ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.rres li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.rres li i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.rres li button{border:0;background:none;text-align:left;padding:0}
+.rres li b{color:var(--red);margin-right:6px}
+.rres .sum{font-size:14px;color:var(--mute);margin:0 0 8px}
+.rp{fill:none;stroke:var(--blue);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;opacity:.85}
+.rs circle{fill:var(--blue);stroke:var(--bg);stroke-width:2}
+.rs text{font:700 11px "Noto Sans KR",sans-serif;fill:#fff;pointer-events:none}
+</style>
+<section class="route panel" id="p-route" role="tabpanel" hidden><div class="wrap">
+  <h2>최소 동선 짜기</h2>
+  <p class="sub">시작 부스 + 방문 부스 선택 → 통로 기준 최단 순서 계산 · 지도에 경로 표시</p>
+  <div class="rgrid">
+    <div class="rbox">
+      <label class="lb" for="rstart">시작 부스</label>
+      <select id="rstart"></select>
+      <div class="rtools"><b id="rcnt"></b><button class="sm" type="button" id="rall">전체 선택</button><button class="sm" type="button" id="rnone">전체 해제</button><button class="sm" type="button" id="rfav">찜한 부스만</button></div>
+      <div class="picks" id="picks"></div>
+      <button class="go2" type="button" id="rgo">최소 동선 만들기</button>
+    </div>
+    <div class="rbox rres" id="rres"><p class="sum">동선 생성 후 방문 순서 표시</p></div>
+  </div>
+</div></section>
+<style>
+.events{padding:18px 0 4px}
+.events h2,.list h2{font-size:17px;margin-bottom:10px}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.ev article{border-radius:14px;padding:14px 16px;background:var(--redsoft)}
+.ev h3{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:17px;margin-bottom:4px}
+.ev p{margin:0;font-size:15px}
+.ev .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.go button{border:0;background:var(--red);color:#fff;border-radius:99px;padding:0 12px;height:32px;font-size:13px;font-weight:700}
+</style>
+<section class="events panel" id="p-ev" role="tabpanel" hidden><div class="wrap">
+  <h2>여러 부스가 함께 하는 이벤트</h2>
+  <div class="ev" id="ev"></div>
+</div></section>
+</div>
+</div>
+
+
+
+
+
+<footer><div class="wrap">
+  <p><b>제작: <a href="https://www.instagram.com/sillo.md/" target="_blank" rel="noopener">@sillo.md</a></b> · 엄마와 딸이 함께 기록하는 뜨개 계정</p>
+  <p>부스 위치: K-핸드메이드페어 공식 배치도</p>
+  <p>할인·이벤트·상품: 각 부스 인스타그램 12월 16일까지 공지 요약 · 현장 사정에 따라 변동 가능, 방문 전 각 계정 확인 권장</p>
+</div></footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:21;background:var(--sheet);left:0;right:0;bottom:0;max-height:88vh;border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheet.on{transform:none}
+.sheet:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}
+@media(min-width:900px){.sheet{left:auto;top:0;width:440px;max-height:none;border-radius:0;transform:translateX(105%)}}
+.shead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.shead b{font-size:14px;color:var(--mute)}
+.shead button{width:44px;height:44px;border:0;background:var(--card);border-radius:12px;font-size:20px}
+.sbody{overflow:auto;padding:16px 18px 28px}
+.bd+.bd{border-top:6px solid var(--card);margin-top:22px;padding-top:22px}
+.bd .no{font-size:15px}
+.bd h3{font-size:17px;margin:2px 0 4px}
+.bd .ig{font-size:15px;color:var(--mute)}
+.bd .intro{margin:10px 0 0}
+.bd h4{font-size:14px;color:var(--red);margin:18px 0 6px}
+.bd ul{margin:0;padding-left:18px}
+.bd li{margin:3px 0}
+.bd .note{font-size:14px;color:var(--mute);background:var(--card);border-radius:10px;padding:8px 12px;margin-top:10px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:16px}
+.acts a,.acts button{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.acts .pri{background:var(--red);color:#fff;border-color:var(--red)}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fv{flex:none;height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700}
+.fv.favon,.acts .favon{background:#7b4fd6;color:#fff;border-color:#7b4fd6}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" aria-modal="true" role="dialog" aria-label="부스 정보">
+  <div class="shead"><b id="shTitle">부스 정보</b><button id="shClose" aria-label="닫기">✕</button></div>
+  <div class="sbody" id="sbody"></div>
+</aside>
+
+<script>
+{
+const B = [
+ {id:"a02",no:"A-02",name:"니들어스",ig:"needleus_kr",cat:["도안"],intro:"뜨개 도안 전용 디지털 뷰어 개발 브랜드. 무료 빈티지 도안·인형옷 도안 제공",ev:[],pr:[],note:"최근 게시물에 페어 할인·이벤트 공지 없음",links:[["홈페이지","https://needleus.com"]]},
+ {id:"a05",no:"A-05",name:"실곳간",ig:"yarn_storeroom",cat:["손염색실","실·원사","도구·부자재"],intro:"손염색실·콘사·뜨개 부자재 판매, '뜨개 편의점'",ev:["핸드메이드페어 한정 컬러웨이: 봄꽃다발, 미리크리스마스","선공개 컬러웨이: 크레파스, 마시멜로우, 먹"],pr:["손염색실","콘사","뜨개 부자재"],links:[["스토어 링크","https://linkbio.co/yarnstoreroom"]]},
+ {id:"a12",no:"A-12",name:"티티크",ig:"ttk.titik",cat:["실·원사","패키지·도안"],intro:"수작업 합사실 전문 브랜드",ev:["현장 구매 시 전 상품 15% 할인(부자재 제외)","새 실 '글리머'(작은 스팽글 실) 첫 공개","아뜰리에벨레브(J-30) 콜라보: 1만 원 이상 구매 시 러블리트리파우치 도안 증정"],pr:["시그니처 합사실, 크리스마스 합사실","꽃달 합사실, 솝실, 데이데이코튼, 잔디실, 썸머비즈타래","패키지: 비니, 블룸 와이드 스퀘어백, 레이어 스트링 파우치, 콜라보 패키지"],note:"가격표 미공개. 실은 길이가 아닌 무게로 판매. 페어 기간 성수 오프라인 숍 휴무",links:[["스토어","https://mkt.shopping.naver.com/link/68186cabefd7a65d55474b78"]]},
+ {id:"a20",no:"A-20",name:"바늘노리",ig:"kanganori",cat:["인형·소품","패키지·도안"],intro:"코바늘 뜨개인형 공방(베베돌손뜨개 본원). 마지막 코엑스 페어가 될 것이라는 공지",ev:[],pr:["바늘노리 도안집","행운거북이 완제품 6,000원","네잎클로버 완제품 1,000원","아기오리(7cm) 완제품 20,000원 · DIY 15,000원(소량)"],links:[["홈페이지","https://www.bebedoll.co.kr"]]},
+ {id:"a23",no:"A-23",name:"니팅어스",ig:"knitting_us",cat:["손염색실"],intro:"여행지의 순간을 컬러웨이로 담는 손염색실 브랜드",ev:["주요 상품(레이스얀·멜로·캐시어스) 15% 할인","랜덤박스 20% 할인 상당: 레멜박스 79,000원(레이스얀 1 + 멜로 100g), 캐레멜로 120,000원(레이스얀 1 + 멜로 100g + 캐시어스 2)","매일 1만 원 이상 구매 시 선착순 20명 뜨부뜨부 스티커","럭키 드로우 산타: 매일 15만 원 이상 구매(주요 상품 기준), 레멜박스·실 한 타래·쿠폰 등 꽝 없음","럭키 드로우 트리: 매일 1만 원 이상 구매, 스티커·소분실·쇼핑백 등"],pr:["한국원사 레이스얀 150g/1500m 29,000원","멜로 알파카 50g/725m 29,000원 · 100g/1450m 54,000원","캐시어스 100g/800m 24,000원","미니타래 세트(영국원사 20g×2) 10,000원 · KR 레이스얀 샘플 세트(10g×3) 12,000원","원앤온리 10,000원~(목·금·토 14시 오픈)","새 컬러웨이: 암스테르담 낮 & 밤, 멜로 알파카 사려니숲·포츠다머, 독일 컬러웨이 4종","라벨 세트, 뜨개 가방, 큰 쇼핑백"],links:[["스토어","https://knittingus.linkstory.co.kr/"]]},
+ {id:"b30",no:"B-30",name:"실과사람",ig:"silgwasaram.yarn",cat:["실·원사"],intro:"실에 디자인을 입히는 실 브랜드",ev:[],pr:["다양한 뜨개실"],note:"페어 할인·라인업 미공지",links:[["스마트스토어","https://smartstore.naver.com/silgwa_saram"]]},
+ {id:"c01",no:"C-01",name:"한나얀",ig:"hannah.yarn",cat:["손염색실","도구·부자재"],intro:"손염색실(핸드다잉얀) 취미용품점. 입구 화장실 앞쪽",ev:["염색실 10% 할인(카드 결제 가능)","샘플실 30% 할인","매일 선착순 구매 고객 25명 블랙베어 프로그레스 마커 증정"],pr:["염색실 10% 할인가: Lace 27,000원 · Yak Lace 31,500원 · SuriSilk Lace 27,900원","Single Fingering 25,200원 · Suri Silk(50g) 27,000원 · Sock Fingering 25,200원","Yak Sock Fingering 27,900원 · Boucle Fingering 25,200원","Yak Baby Alpaca 31,500원 · Nep Fluffy 31,500원","미니타래 20g 5,400원 / 10,800원","페어 첫 공개 컬러: 라일락 Yak Baby Alpaca, 연보라 Nep Fluffy","단추·마커, 샘플 뜨개옷(택에 도안 QR·소요량 표기)"],note:"원사는 이번부터 할인 제외",links:[["스토어","https://naver.me/GLheOEyB"]]},
+ {id:"c02",no:"C-02",name:"울다방",ig:"woolcaffe_official",cat:["손염색실","패키지·도안"],intro:"손염색실 판매, 다방 콘셉트 숍. 오른쪽 입구 근처",ev:["울다방 실로 뜬 옷 착용 또는 편물 지참 시 미니미(1200m Lace 5g) 1개 증정","미니미 10개 구매 시 1개 증정","5g 미니미 풀세트 페어 할인가 예약 구매, 스몰세트 현장 판매","신규 원사 '오로라'(알파카·실크, 50g/300m)·새 색상 '빈티지케이크' 선공개","꽝 없는 뽑기"],pr:["1200m Lace 전 색상, 1600m Lace 소량(카운터 문의), 와인딩 볼실","한정 쎄비 × 울다방 양말실 패키지(약 110g)","호럴로 × 울다방 대바늘 인형 패키지(솜 포함), 설원 복숭아 패키지","원앤온리, ME 시리즈(태그미·와인딩미·체크미), 마커링, 라벤핸즈 라벨 10종"],note:"가격표 미공개",links:[["스토어","https://mkt.shopping.naver.com/link/68143af5815d2663a462b0fd"]]},
+ {id:"c05",no:"C-05",name:"온실317 × 공시사분",ig:"onsil317",cat:["손염색실","도구·부자재"],intro:"손염색실 온실317 + 니팅툴 브랜드 공시사분 공동 부스. 오른쪽 입구 바로 근처",ev:["퐁티 1880 팩 단위 20% 할인(컬러당 1~2팩)"],pr:["MERINO 1200 27,000원(정가 30,000원) · MERINO SILK 1600 32,000원(정가 35,000원)","SURI SILK 1200 32,000원(정가 35,000원) · SURI SILK 400 29,000원(정가 32,000원)","LACE MINI SET 12,000원 · MERINO 500 SET 80,000원(정가 90,000원)","FONTY 1880 1팩 120,000원(정가 150,000원)","스마일 얀홀더 28,000원(정가 30,000원), 컬러: 화이트·버터·파우더블루·말차그린·라이트 핑크·코랄","플레이트 30,000원(정가 33,000원) · 얀홀더 2개+플레이트 1개 83,000원(정가 93,000원)","샌드 얀홀더 SET 33,000원(정가 36,000원) · 게이지자 2,000원(정가 2,500원)","니들 체인저 10,000원(정가 12,000원) · 콘사 키링 8,000원(정가 9,900원)"],note:"품절 시 merino 1200만 예약 구매 가능",links:[["스마트스토어","https://m.smartstore.naver.com/onsil_by_jion"]]},
+ {id:"c15",no:"C-15",name:"코코로",ig:"cocoromall",cat:["패키지·도안","실·원사"],intro:"신을 수 있는 뜨개 슈즈 브랜드. 소잉팩토리 앞",ev:["구매 고객 전원 대형 타포린백 증정(일 100개 한정)","펠트 슈즈 구매 시 미니백용 펠트 조각 8장 증정(펠트 슈즈 착용 방문 시 기존 고객도 증정)","슈즈용 필수 코바늘(튤립 로즈) 1만 원","실 최대 30% 할인"],pr:["뜨개 슈즈 키트·완제품, 현장 시착 가능"],links:[["홈페이지","https://www.cocoromall.com"]]},
+ {id:"c16",no:"C-16",name:"다온니트앤버튼",ig:"daonknit_button",cat:["단추","도구·부자재","패키지·도안"],intro:"'지적인그녀'의 니트용 단추 브랜드. 출입구로 들어와 오른쪽",ev:["미스테리 상자 30,000원(5만 원 상당, 양단추 + 라벨 + 깜짝 뜨개 부자재), 오픈런 추천","균일가 1,000원 마켓: 단종·롯트 차이·샘플 단추","핸드다잉얀 DK·삭얀 균일가 대방출","12/19(토) 13:00–13:30 릴리니팅 인쇄 도안 증정(6명, 두 계정 팔로우 + 부스 사진 스토리 인증)","타이니 크리스마스 스탬프 투어 참여","단추 달기 전 가디건·조끼 지참 시 현장에서 단추 맞춰 보기 가능"],pr:["Scarf No.5 × Cardiff Cashmere 패키지 56,000원(7가지 배색, 도안 미제공, 우마스카프도 가능)","단추: 투명 꽃·소뿔 느낌·라운드 플라워·꽃잎, 신상 거북이·바스켓·물방울·매트, 한정 리버티 싸개 단추","2027 양의 해: 양 단추·양 바늘마개·양 키링","퍼니메이드 A5 6공 다이어리, 니티치 바늘 속지·스티커, 포켓·투포켓 세트","처음핸드메이드 사각 얀파우치·바늘 케이스"],links:[["링크 모음","https://litt.ly/daonknit"]]},
+ {id:"c29",no:"C-29",name:"스튜디오 푸림",ig:"studio_purim",cat:["단추"],intro:"수제 도자기 단추 공방",ev:["한정 그림단추 3종(요일별 선착순, 디자인별 1인 1세트): 양들은 초원의 구름, 반짝이는 그림자, 산타의 후추통","타이니 크리스마스 스탬프 투어 참여"],pr:["스토어 전 컬러 19종 + 신규 8종(밀크티, 오트밀, 카라멜 등)","21mm · 18mm · 돼지코 단추","네모단추 2종: 월넛(13mm), 카라멜(16mm)"],links:[["링크 모음","https://linktr.ee/studio_purim"]]},
+ {id:"c58",no:"C-58",name:"훼리시모 쿠츄리에",ig:"felissimo_kr",cat:["패키지·도안","인형·소품"],intro:"일본 수공예 키트 브랜드 훼리시모 한국 공식 계정",ev:["이벤트 상품 제외 전 상품 5% 할인(일부 제외)","훼리시모 키트 완성작 지참 시 현장 구매 10% 할인","구매 고객 전원 오리지널 스티커, 럭키캔 1만 원(100개 한정)","팔로우 + 스마트스토어 알림 설정 시 다람쥐 굿즈 증정, 7만 원 이상 구매 시 카탈로그","애착동물 뜨개인형 키트 구매 시 테디베어 키트 증정","스퀘어 모티브 키트 2번 디자인 현장 최대 15% 할인","목·금: 쿠츄리에 브랜드 매니저·키트 기획자 현장 방문","토·일: 인기 키트 기획 선생님들 현장 방문"],pr:["이부키 히로코 대바늘 스퀘어 모티브 키트 완성작 전시","뜨개·자수·사시코 DIY 키트"],links:[["스토어","https://tiny.cc/95n7001"]]},
+ {id:"d01",no:"D-01",name:"하루의뜨개",ig:"haru_knitting_handdyeing",cat:["손염색실"],intro:"손염색실 브랜드, 8번째 핸드메이드페어 참가. 오른쪽 출입구 바로 앞",ev:["전 품목 15% 할인(미니타래·언다이드얀 5%), 오프라인 마지막 15% 예정","오프라인 한정: 오로라, 빛나리라, 스텔라, GRAVITY","그레이 특별전(꽤괜그레이 매대)","구매 금액별 사은품: 기본 마커링 세트·샘플 실, 10만 원 이상 미니타래 1개, 20만 원 이상 원하는 실 1타래"],pr:["리뉴얼 꽤괜핑크(수량 적음)","스파클레이스, 모헤어, 핑거링, DK"],note:"볼실 없음. 와인딩 타래당 1,000원 + 배송비 3,200원, 12/23부터 순차 발송",links:[["링크 모음","https://linktr.ee/haru_knitting"]]},
+ {id:"d64",no:"D-64",name:"아란아일랜드",ig:"aranisland_",cat:["도구·부자재"],intro:"프로젝트백·뜨개도구 파우치 브랜드. 오른쪽 입구에서 E·D구역 사이로 직진",ev:["1주년(12/18) 기념 프로젝트백 50% 할인","뜨개도구 파우치 약 36% 할인","랜덤 단추 세트 5,000원"],pr:["프로젝트백, 니들롤, 코바늘 파우치, 단추"],note:"페어 기간(12/17–20) 공식 스마트스토어도 동일 할인",links:[["스토어","https://link.inpock.co.kr/aranisland"]]},
+ {id:"e45",no:"E-45",name:"라벨랜드",ig:"la_bel.land",cat:["도구·부자재"],intro:"직조라벨·자수 라벨·라벨 케이스 전문",ev:[],pr:["직조라벨, 자수택, 라벨 케이스, 라벨 북마크"],note:"최근 게시물에 페어 공지 없음",links:[["홈페이지","https://www.la-belland.com"]]},
+ {id:"e47",no:"E-47",name:"레어메이드",ig:"rare_made_",cat:["단추","도구·부자재"],intro:"단추·마커링·라벨 전문 숍",ev:["새 얀홀더 6종 첫 공개, 얀홀더 구매 시 얀홀더 파우치 증정","새 '냥냥 마커링' 첫 공개"],pr:["마커링 9종(냥냥, 슬림 핑크 곰돌이, 파스텔 등)","얀홀더: 구미베어·금붕어 미니, 트윙클 나비, 5컬러 도트, 플라워 휴대용, 스타도트 롱","크리스마스 직조라벨, 신상 단추"],note:"가격표 미공개",links:[["링크 모음","https://link.inpock.co.kr/raremade"]]},
+ {id:"f21",no:"F-21",name:"컬러링얀",ig:"colouringyarn",cat:["실·원사"],intro:"포장·서비스를 줄여 가격을 낮춘 가성비 실 브랜드",ev:["페어 할인 없음","페어 실 와인딩 신청 시 와인딩비만 내고 택배 수령"],pr:["페어 기간·이후 예약 주문 가능(무료배송), 예약 주문 종료 후 가격 인상 예정"],links:[["스마트스토어","https://m.smartstore.naver.com/colouringyarn"]]},
+ {id:"g02",no:"G-02",name:"리네아 할인마켓",ig:"linea__official",cat:["실·원사"],intro:"리네아뜨개실 할인마켓 부스. 메인 부스는 H-01",ev:["할인마켓 최대 90%: 산네스간 듀오 6,500원·트위드 11,000원(1볼), 스타메 35,000원·카프리셔스 25,000원(1팩)","아디·씨니트 바늘 세트 50,000원, 단품 바늘 5,000원 균일가","팩 단위 할인 품목은 낱볼 판매 없음"],pr:[],links:[["링크 모음","https://linkbio.co/linealinks"]]},
+ {id:"g06",no:"G-06",name:"HAMANAKA(하마나카)",ig:"linea__official",cat:["실·원사"],intro:"리네아 운영 일본 하마나카 실 부스",ev:[],pr:["하마나카 실, 털몽치 제품"],links:[["링크 모음","https://linkbio.co/linealinks"]]},
+ {id:"g12",no:"G-12",name:"마벨로타",ig:"knit_mabellota",cat:["도구·부자재"],intro:"세공사 핸드크래프트 뜨개 도구 브랜드",ev:["신제품·페어 한정 제품 판매, 품절 시 현장 예약 주문"],pr:["네잎클로버 컬렉션(리페어 코바늘, 크리스탈 대바늘 조임키) 등 뜨개 도구"],links:[["스토어","https://mkt.shopping.naver.com/link/682ac723efd7a65d5547d9ce"]]},
+ {id:"g34",no:"G-34",name:"보손",ig:"beaux_sons",cat:["실·원사"],intro:"콘사 중심 실 브랜드",ev:[],pr:["콘사, 보따리백 패키지"],note:"서울 페어 혜택 미공지. 직전 부산 페어: 전 제품 10% 할인, 르렌느 특가",links:[["홈페이지","https://beaux-sons.com"]]},
+ {id:"h01",no:"H-01",name:"리네아뜨개실",ig:"linea__official",cat:["실·원사","패키지·도안","도구·부자재"],intro:"리네아 메인 부스. 서비스센터 바로 근처, '리네아뜨개실' 간판",ev:["리네아 실·산네스간 약 15%, 포실 약 10%, 바늘 약 15~20%, 부자재·패키지 약 10~15% 할인","5만 원 이상 구매 시 문어 줄자 증정(당일 결제 기준, 영수증 합산 불가)","작가 콜라보 패키지: 갓빵니트, 니팅니터니니, 도토리, 미스플라뇌르, 니트메이트 메이, 보송니트","히요정 작가 12/17(목)·12/19(토) 상주"],pr:["리네아 실: 야크 울 10,200원, 챔프·라쿤 울 12,700원, 살랑·더 캐시 울 8,500원, 핑퐁 3,500원 등","산네스간: 아틀라스 11,000원, 캐시미어 25,500원 / 포실: 겨울 별사탕·글로우·크런치 7,200원, 포근 11,500원","원작실 패키지: 산네스간 캐시미어 우마 스카프 102,000원, 카디프 캐시미어 우마 스카프 95,000원 등","콜라보 패키지: 로지포지 스카프 30,600원, 캔디팝 가디건 84,700원, 래그돌 데미지 백 27,500원 등","바늘: 씨니트 커브 듀얼 세트 125,000원, 프로타쿠미 US 13,500~17,000원","히요정: 버섯 조끼 키트 186,000원, 모스 비니 키트 41,000원"],note:"12/19(토) 도곡동 리네아 매장 휴무",links:[["링크 모음","https://linkbio.co/linealinks"]]},
+ {id:"h15",no:"H-15",name:"청이네뜨개",ig:"tteugae_cheong",cat:["도구·부자재"],intro:"자석 결합 얀홀더(특허) 브랜드. 코너 부스",ev:["온라인보다 낮은 현장 특별 할인가","얀꾸 레진 원데이 클래스(부스 2자리, 현장 접수)"],pr:["자석 얀홀더, 꾸미기 파츠·스티커"],links:[["스토어","https://mkt.shopping.naver.com/link/69836a083b9377397d4375f6"]]},
+ {id:"h16a",no:"H-16",name:"어 브릴리언트 모먼트",ig:"a.brilliant.moment",cat:["손염색실"],intro:"강원도 속초 손염색실 가게. 크리무 스튜디오와 공동 부스",ev:["전 품목 10% 할인, 언다이드얀 5%","어브모 실 작품 지참 시 온고잉 컬러웨이 5% 추가 할인","크리무 스튜디오와 공동 럭키드로우(매일 선착순 32명)"],pr:["온고잉 컬러웨이, 원앤온리","조금씩 조금실 10g, Platinum Sock 미니타래 20g, 언다이드얀"],links:[["스토어","https://brilliant.linkstory.co.kr/"]]},
+ {id:"h16b",no:"H-16",name:"크리무 스튜디오",ig:"creamu_studio",cat:["도구·부자재"],intro:"귀여운 뜨개 굿즈 브랜드. 어 브릴리언트 모먼트와 공동 부스",ev:["타이니 크리스마스 스탬프 투어 쿠폰 제출처","어브모와 공동 럭키드로우(매일 선착순 32명)"],pr:["크리스마스 한정 마커, 크리무 로고 니들홀더·마커","스티치홀더 레드, 새 고양이 굿즈"],links:[["링크 모음","https://linktr.ee/creamu_studio"]]},
+ {id:"h21",no:"H-21",name:"별해솔얀",ig:"byulhaesol_yarn",cat:["손염색실","도구·부자재"],intro:"동두천 뜨개 공방·카페 겸 손염색실 브랜드",ev:["Lace 29,000원(정가 32,000원), Silver Sparkle Lace 31,000원(정가 34,000원)","핸메페 한정 컬러웨이: Lace 30,000원, Silver Sparkle Lace 32,000원","B급·단종 염색사 27,000원(100g/1200m Lace)","행운의 랜덤 뽑기 1회 2,000원, 레비올 단추 랜덤 스쿱 1회 3,000원","3만 원 이상 뽑기 1회, 10만 원 이상 보빈 키링 SET, 15만 원 이상 리유저블 가방(선착순)"],pr:["컬러웨이 50여 종 손염색실","조각실 보빈 키링 SET 9,000원, 게이지자 대+소 SET 10,000원"],note:"현장 품절 컬러 예약 구매 가능, 12/28부터 발송",links:[]},
+ {id:"i29",no:"I-29",name:"스튜디오담빛실",ig:"studio_dambitsil",cat:["손염색실"],intro:"빛을 담은 손염색실 브랜드",ev:["온고잉 손염색실·언다이드얀 10%, 세트 15% 할인(같은 컬러 3타래 이상도 세트가)","크리스마스 선물뽑기: 1만 원 이상 구매, 선착순(1등 야크레이스얀 2타래)","부스 방문 후기 이벤트: 추첨 5명 스마트스토어 1만 원 쿠폰(12/21 발표)","3만 원 이상 무료배송 + 무료 와인딩, 1타래 이상 부직포백(미니타래 제외), 세트 구매 시 마커링 + 뜨개 파우치"],pr:["레이스얀 1200m 27,000원 · 키드모헤어/수리실크/부클/네프얀 28,000원","실버레이스얀/스팽글플러프/베이비야크클라우드 29,000원 · 야크레이스/레이스얀 1600m 31,000원","세트: 부클/모헤어 3타래 79,000원·4타래 105,000원, 야크레이스 4타래 115,000원, 미니얀 세트 22,000원","언다이드얀: 수리실크 18,000원, 야크 핑거링(120g) 22,500원, 야크 DK 19,000원","키링+게이지자 세트 13,000원","1600m 레이스얀 현장 예약(제작 약 2주)"],note:"페어 기간 스마트스토어도 전 상품 10% 할인",links:[["스토어","https://mkt.shopping.naver.com/link/682a6765efd7a65d5547d288"]]},
+ {id:"i38",no:"I-38",name:"털실날리는고양이",ig:"yarning_cat",cat:["도구·부자재","단추"],intro:"뜨개 소품 기획·제작 브랜드",ev:["얀홀더 체험존: 준비된 바늘로 직접 떠 보며 사용감 확인"],pr:["단추, 바늘마개(진열 상품 시간대별 변경)"],note:"현장 얀홀더 재고 극소량",links:[["스마트스토어","https://smartstore.naver.com/knitneet"]]},
+ {id:"j12a",no:"J-12",name:"미르",ig:"mir_handicraft",cat:["인형·소품"],intro:"뜨개인형·보그뜨개·뜨개 소품·소품 자수 작업실. 더솜과 공동 참가",ev:[],pr:["뜨개인형, 뜨개 소품"],note:"페어 할인·라인업 미공지",links:[]},
+ {id:"j12b",no:"J-12",name:"더솜",ig:"thesomdollplay",cat:["인형·소품"],intro:"인형 프로젝트 작가. 미르와 공동 참가",ev:[],pr:[],note:"올해 페어 공지 없음",links:[]},
+ {id:"j30",no:"J-30",name:"아뜰리에벨레브",ig:"atelier_bellereve",cat:["손염색실","실·원사","패키지·도안"],intro:"손염색실·콘사·니들홀더 판매 실 가게",ev:["콘사 5~10% 할인(일부 예약 구매), 손염색실 전 사종 할인","겨울 페어 한정 '미드나잇판타지'","콜라보 도안 증정: 티티크(A-12)·오밀조밀잡화점(K-45) 각 1만 원 이상 구매 시","3만 원 이상 무료배송, 5만 원 이상 부직포백"],pr:["션니랜드 패키지·개별 도안","아뜰리에벨레브 원작실 작품 전시(깨유공방·모노소라공방·보스니팅)","Dyeary : 열두달의 기록 2027(손염색실 12곳 협업 컬렉션)"],note:"12/22부터 손염색실 가격 인상 예정",links:[["스토어","https://forcreator.co.kr/@user_1086837b74"]]},
+ {id:"j43",no:"J-43",name:"짤리 뜨개 공방",ig:"jja._.lli",cat:["실·원사","인형·소품"],intro:"화곡동 뜨개 공방 겸 '짤리마켓'",ev:[],pr:["뜨개인형 실 '솜사탕실'(나일론 100%, 약 40g/117m, 코바늘 3호·대바늘 3mm)","뜨개 스티커·굿즈"],note:"페어 안내 게시물 업로드 예정. 12/20 공방 휴무",links:[["링크 모음","https://linktr.ee/jjalli"]]},
+ {id:"j44",no:"J-44",name:"퍼스널얀",ig:"personalyarn",cat:["손염색실","도구·부자재","패키지·도안"],intro:"퍼스널 컬러 맞춤 손염색실 브랜드",ev:["손염색실 20% 할인: 레이스얀 24,000원, 수리알파카 26,400원","세일실 10,000~20,000원","케이두 전동 와인더 M1 화이트 런칭가 49,000원(정가 59,000원)"],pr:["펠티울 낱볼 4,900원(10% 할인)","레귬백 패키지 26,400원(20% 런칭 할인, 도안 미포함)","자개단추, 텃밭 마커"],links:[["스토어","https://m.site.naver.com/1YcUb"]]},
+ {id:"k01",no:"K-01",name:"봉봉이얀",ig:"bb_yarn",cat:["패키지·도안","실·원사","인형·소품"],intro:"DIY 뜨개 소품·실 숍",ev:["'빨간 문어를 찾아라': 부스에 숨은 빨간 문어 발견 시 선물(매일 선착순, 1인 1회)","추억의 뽑기: 1만 원 이상 구매 시(부자재 제외, 선착순)","인스타그램 팔로우 시 무료 도안 증정","구매 고객 대상 이벤트는 페어 종료 후 진행"],pr:["오문이 패키지·도안, 크리스마스 시즌 패키지","봉봉밍크얀, 팝핑캔디, 부들실","오문이 키링 완제품, 수제 단수링"],links:[["링크 모음","https://link.inpock.co.kr/bb_yarn"]]},
+ {id:"k02",no:"K-02",name:"요나와 작은 작업실들",ig:"yona.and.little.ateliers",cat:["손염색실","패키지·도안"],intro:"네 작업실 공동 부스: 요나와 작은 보석들(손염색실), 우연히 뜨다, 나무늘보 뜨개 클럽, 코단한하루",ev:["도안 구매자 소정의 선물"],pr:["손염색실: 슈퍼워시 메리노 24,500원, 수리 실크 26,000원","방울방울 양말·소소양말&핸드워머 패키지 30,000원, 펠팅양말키링 5,000원","도안/패키지: 코튼캔디 풀오버(핑거링) 5,000원/78,500원, 둥글레 가디건 12,000원/85,500~93,000원","자개 파우치 8,000원/56,000원, 겨울숲 빅후드 바라클라바 8,000원/48,000원","시소베스트 10,000원/74,500원, 산들 풀오버 10,000원/62,000원, 튤립스카프 8,000원/34,000원 등","의류 패키지는 기본 사이즈 기준, 추가 타래 24,500~27,000원"],links:[]},
+ {id:"k08",no:"K-08",name:"하얀은염색실",ig:"_ha_yarn",cat:["손염색실"],intro:"하얀 실을 물들이는 손염색실 브랜드",ev:["전 상품 12~15% 할인","구매 고객 스티치마커 증정","1만 원 이상 구매 시 꽝 없는 뽑기","페어 한정 컬러 '베리노엘'","뜨람하다 × 하얀은염색실 콜라보 세트"],pr:["손염색실"],note:"가격표 미공개",links:[["스토어","https://mkt.shopping.naver.com/link/68188fa1efd7a65d55474bcd"]]},
+ {id:"k43",no:"K-43",name:"촘촘",ig:"chomchom______",cat:["도구·부자재"],intro:"비건 핸드메이드 뜨개바늘·여행 파우치 브랜드",ev:["타이니 크리스마스 스탬프 투어 참여"],pr:["뜨개바늘, 다람쥐 필통, 여행 파우치"],links:[["스토어","https://panesea.cafe24.com"]]},
+ {id:"k44",no:"K-44",name:"고래얀",ig:"whale_yarn",cat:["손염색실","실·원사"],intro:"손염색실 브랜드",ev:["모후 모헤어 2볼 이상 구매 시 하트물결머플러 도안 증정","할인 손염색실 판매"],pr:["모후 모헤어(새 핑크 색상)","영국원사 Lace 24,000원 · 한국원사 Lace 26,000원 · Suri Silk Lace 23,000원"],note:"영국원사 Lace·부자재는 품절 시 재입고 계획 없음",links:[["스마트스토어","https://smartstore.naver.com/whale-yarn"]]},
+ {id:"k45",no:"K-45",name:"오밀조밀잡화점",ig:"omilzomilstore",cat:["손염색실","실·원사","패키지·도안"],intro:"프리미엄 실 숍",ev:["실실 스튜디오 협업 랜덤박스(정가 대비 10% 할인)","아뜰리에벨레브 콜라보: 1만 원 이상 구매 시 플로레트스카프 도안 증정"],pr:["손염색 파이버(타기 울, 서울·대만 한정 판매)","션니랜드 협업 '딸기말차라떼' 패키지"],links:[]},
+ {id:"l02",no:"L-02",name:"니팅쌤",ig:"knitting_ssem",cat:["패키지·도안","인형·소품"],intro:"초보용 코바늘 도안·키트·수업 공방. 카페테리아 근처",ev:["새 미니북 '야채친구들' 11종 현장 특별 할인가"],pr:["겨울 데일리백(컬러별 한정)","코바늘 키트, 대형 야채친구들"],links:[["스토어","https://naver.me/Gh7C904l"]]},
+ {id:"l29a",no:"L-29",name:"윈터포레스트",ig:"winter_for_rest",cat:["손염색실"],intro:"핸드다잉얀 브랜드. 온결과 공동 부스",ev:["새 크리스마스 컬러웨이 '메리핑크'(Lace, Silver sparkle lace)"],pr:["Lace 30,000원 · Mohair·Boucle 31,000원(와인딩 무료)","샘플 의류·스와치"],links:[["스마트스토어","https://smartstore.naver.com/winter_for_rest"]]},
+ {id:"l29b",no:"L-29",name:"온결",ig:"ongyeol_knit",cat:["실·원사"],intro:"콘사 브랜드. 윈터포레스트와 공동 부스",ev:["원사 4종 샘플팩 5,500원(1인 1개, '크리스마스'·'겨울 바다'는 하루 각 1개)"],pr:["콘사: 숨결, 온기, 잔결, 겨울"],links:[["링크 모음","https://litt.ly/ongyeol_knit"]]}
+];
+const IG="https://www.instagram.com";
+const ST=["스탬프 투어 공지(12/15)",IG+"/chomchom______/p/Dg_RGM_RB2w/"],BL=["벨레브 페어 안내(12/14)",IG+"/atelier_bellereve/p/Dg9AzgPE0Xv/"];
+const P=(t,h)=>[t,IG+h];
+const SRC={
+ a02:[P("프로필 소개","/needleus_kr/")],
+ a05:[P("페어 참가 안내(12/14)","/yarn_storeroom/p/Dg6-p8PTZGx/"),P("한정·선공개 컬러웨이(12/3)","/yarn_storeroom/p/DggxAAtNk1r/")],
+ a12:[P("서울 핸메페 라인업·15% 할인(12/13)","/ttk.titik/reel/Dg7MFqwOGr9/"),BL],
+ a20:[P("상품·가격(12/5)","/kanganori/p/DgknR-CT2GA/"),P("마지막 코엑스 페어(12/14)","/kanganori/p/Dg7w6Ewitou/")],
+ a23:[P("주요 상품·가격·이벤트 이미지(12/11)","/knitting_us/p/Dg1ap6vkxVZ/"),P("네 가지 선물(12/13)","/knitting_us/p/Dg5Iu9IGL0s/"),P("새 털실 소개(12/14)","/knitting_us/p/Dg9OAU5GDip/"),P("독일 컬러웨이(12/11)","/knitting_us/p/Dg04Dk-k0Cx/")],
+ b30:[P("참가 안내(11/16)","/silgwasaram.yarn/p/Df1T-AFIIhB/")],
+ c01:[P("이벤트·가격표 이미지(12/14)","/hannah.yarn/p/Dg7PiujGFnG/"),P("부스 미리보기(12/16)","/hannah.yarn/p/DhAYt4smOhO/"),P("새 컬러·와인딩 신청(12/11)","/hannah.yarn/p/Dg1jjEfmJ2w/")],
+ c02:[P("페어 라인업 이미지(12/11)","/woolcaffe_official/p/Dg1jCzCklaz/"),P("설원 복숭아 패키지(12/6)","/woolcaffe_official/p/DgoqVOgkrKz/")],
+ c05:[P("페어 라인업·실·니팅툴 가격표 이미지(12/12)","/onsil317/p/Dg4MfNPEr2y/")],
+ c15:[P("페어 안내·증정(12/7)","/cocoromall/p/DgpADpGmAn_/")],
+ c16:[P("미스테리 상자 가격 이미지(12/14)","/daonknit_button/p/Dg68qmEPZ5s/"),P("페어 라인업(12/14)","/daonknit_button/p/Dg804JQGfvr/"),P("카디프 캐시미어 패키지(12/13)","/daonknit_button/p/Dg5Tgo0GRMQ/"),P("1,000원 균일가 마켓(12/12)","/daonknit_button/p/Dg3jQWOvLrA/"),P("핸드다잉얀 대방출(12/12)","/daonknit_button/p/Dg3yfJJGStD/"),P("처음핸드메이드 수납 라인(12/10)","/daonknit_button/p/DgySvJhme9b/"),P("부스 번호 안내(11/23)","/daonknit_button/reel/DgHlAZ3PxWZ/"),P("릴리니팅 도안 증정(12/15)","/daonknit_button/p/Dg_rrPbmf-F/"),P("6공 다이어리(12/7)","/daonknit_button/p/DgpHbkbmYwR/"),ST],
+ c29:[P("부스 안내·한정 단추(12/14)","/studio_purim/reel/Dg86T2xKpG6/"),ST],
+ c58:[P("7가지 특별 이벤트(12/11)","/felissimo_kr/p/DgzQ2wDjyZf/"),P("일본 선생님 방문(12/15)","/felissimo_kr/p/Dg_Xt5Kv8tH/"),P("스퀘어 모티브 키트(12/14)","/felissimo_kr/p/Dg9aW-Ej-n1/")],
+ d01:[P("서핸페 특전(12/6)","/haru_knitting_handdyeing/p/Dgo14whn4OY/"),P("사은품·와인딩 안내 이미지(12/15)","/haru_knitting_handdyeing/p/Dg9pKAIHxqv/"),P("꽤괜핑크 리뉴얼(12/12)","/haru_knitting_handdyeing/p/Dg4XJchH5Fp/")],
+ d64:[P("부스 찾아오는 길(12/1)","/aranisland_/reel/DgberDtBm4y/"),P("1주년 할인(12/13)","/aranisland_/p/Dg6tkQWhgl8/"),P("온라인 동일 할인(12/14)","/aranisland_/p/Dg9N0dwhxPs/")],
+ e45:[P("프로필 소개","/la_bel.land/")],
+ e47:[P("마커링 9종(12/15)","/rare_made_/p/Dg9_DP5EvIH/"),P("새 얀홀더 6종(12/14)","/rare_made_/p/Dg7ZQ4lki-Q/"),P("크리스마스 라벨(12/7)","/rare_made_/p/DgpX0_vkjO6/")],
+ f21:[P("페어 운영·예약 주문(12/14)","/colouringyarn/p/Dg9PzFqkTRd/")],
+ g02:[P("부스 3곳 안내(11/26)","/linea__official/p/DgUdXZiEpXe/"),P("할인마켓 가격 이미지(12/13)","/linea__official/p/Dg7FN-5kmSF/")],
+ g06:[P("부스 3곳 안내(11/26)","/linea__official/p/DgUdXZiEpXe/"),P("콜라보 라인업(12/11)","/linea__official/p/Dg1M0pRkvoO/")],
+ h01:[P("부스 3곳 안내(11/26)","/linea__official/p/DgUdXZiEpXe/"),P("판매 품목·가격 이미지(12/13)","/linea__official/p/Dg7FN-5kmSF/"),P("콜라보 라인업(12/11)","/linea__official/p/Dg1M0pRkvoO/")],
+ g12:[P("페어 참가 안내(12/11)","/knit_mabellota/p/DgzfgbDB-BV/"),P("네잎클로버 컬렉션(11/28)","/knit_mabellota/p/DgUU2sENw0d/")],
+ g34:[P("서울 참가 안내(12/15)","/beaux_sons/p/Dg-QaaAu92T/"),P("부산 페어 혜택(12/7)","/beaux_sons/p/DgptGKRk5Uv/")],
+ h15:[P("현장 할인가 안내(12/11)","/tteugae_cheong/p/Dg1pzEaO7IO/"),P("얀꾸 클래스(12/7)","/tteugae_cheong/p/DgrZ-Faz21n/")],
+ h16a:[P("판매 상품·할인(12/14)","/a.brilliant.moment/p/Dg9WK1EkXsS/"),P("공동 럭키드로우(12/13)","/creamu_studio/p/Dg6yNhbS6fn/")],
+ h16b:[P("새 라인업(12/14)","/creamu_studio/p/Dg88hyAElIY/"),P("공동 럭키드로우(12/13)","/creamu_studio/p/Dg6yNhbS6fn/"),ST],
+ h21:[P("부스 안내·가격·이벤트(12/13)","/byulhaesol_yarn/p/Dg6bnmiz6kV/"),P("B급·단종 염색사(12/13)","/byulhaesol_yarn/p/Dg65syRzG1r/"),P("준비 막바지(12/13)","/byulhaesol_yarn/p/Dg69wzAk6IP/")],
+ i29:[P("가격표·이벤트·특전 이미지(12/14)","/studio_dambitsil/p/Dg85-EhEXsE/"),P("페어 라인업(12/13)","/studio_dambitsil/p/Dg643T7EQXQ/"),P("온라인 연말세일(12/14)","/studio_dambitsil/p/Dg7mQ9HSk46/")],
+ i38:[P("페어 판매 안내(12/15)","/yarning_cat/p/Dg93txqIwjO/")],
+ j12a:[P("참가 안내(11/30)","/mir_handicraft/p/DgXKMnwRtHp/")],
+ j12b:[P("프로필","/thesomdollplay/")],
+ j30:[BL,P("가격 인상 안내(12/5)","/atelier_bellereve/p/DglzjIRz-SI/"),P("Dyeary 2027 예약(12/6)","/atelier_bellereve/p/DgoaeRQn7R5/")],
+ j43:[P("공식 계정 참가자 미리보기","/k_handmadefair/p/Dg_ev2DvQvi/"),P("12월 운영일(12/15)","/jja._.lli/p/Dg_ySlpTB0H/")],
+ j44:[P("페어 라인업·할인(12/15)","/personalyarn/p/Dg-RUYyINKt/"),P("전동 와인더 런칭(12/15)","/personalyarn/p/Dg-QQWkIC0d/")],
+ k01:[P("빨간 문어 찾기(12/11)","/bb_yarn/p/Dg1wl9XBWPl/"),P("라인업·이벤트 이미지(11/27)","/bb_yarn/p/DgRhx4OlJX2/")],
+ k02:[P("라인업·가격 이미지(12/9)","/yona.and.little.ateliers/p/DgwL8j6zOr7/"),P("도안 QR 카드(12/11)","/yona.and.little.ateliers/p/Dg1Euqmk2QJ/"),P("코단한하루 참가(12/14)","/codanhan_haru/p/Dg7ImAakpzU/")],
+ k08:[P("페어 혜택·이벤트(12/15)","/_ha_yarn/p/Dg9zb5rmINN/"),P("한정 컬러 베리노엘(12/15)","/_ha_yarn/p/DhAAZkkPsDp/")],
+ k43:[ST,P("프로필 소개","/chomchom______/")],
+ k44:[P("판매 상품·가격(12/12)","/whale_yarn/p/Dg2LXHSE5Xt/")],
+ k45:[P("랜덤박스 안내(12/3)","/omilzomilstore/p/DglkjAHEtIK/"),P("손염색 파이버(12/3)","/omilzomilstore/p/DgoJUqYEmDV/"),P("딸기말차라떼 패키지(12/11)","/seonni_land/p/Dg1T9I3k5MU/"),BL],
+ l02:[P("야채친구들 미니북(12/14)","/knitting_ssem/reel/Dg9VjcfRSZo/"),P("겨울 데일리백(12/14)","/knitting_ssem/reel/Dg6_xejR-bt/")],
+ l29a:[P("프로필 소개(가격)","/winter_for_rest/"),P("메리핑크(12/13)","/winter_for_rest/p/Dg5C9wBEoOj/"),P("공동 참가 안내(11/25)","/winter_for_rest/p/DgMa6kskpRk/")],
+ l29b:[P("샘플팩 안내(12/14)","/ongyeol_knit/p/Dg7XIb6Iy7i/"),P("원사 라인업(11/1)","/ongyeol_knit/p/DfOkyuUmLeS/")]
+};
+const CATS=["전체","손염색실","실·원사","도구·부자재","단추","패키지·도안","인형·소품","찜한 부스"];
+const EV=[
+ {t:"타이니 크리스마스 스탬프 투어",d:"네 부스에서 각 16,000원 이상 구매 → 스탬프 4개 → H-16 크리무 스튜디오 제출. 매일 선착순 25명 굿즈 4종, 완주자 추첨 5명 특별 선물",b:["k43","h16b","c29","c16"]},
+ {t:"어브모 × 크리무 럭키드로우",d:"H-16에서 크리무 16,000원 이상 + 어브모 30,000원 이상 구매 시 럭키드로우 1회. 매일 선착순 32명",b:["h16a","h16b"]},
+ {t:"아뜰리에벨레브 콜라보 도안",d:"티티크·오밀조밀잡화점에서 각 1만 원 이상 구매 시 벨레브 콜라보 도안 증정(러블리트리파우치, 플로레트스카프)",b:["a12","k45","j30"]},
+ {t:"리네아 세 부스",d:"메인 H-01 · 할인마켓 G-02 · 하마나카 G-06",b:["h01","g02","g06"]}
+];
+const XE={L:288,K:372,J:455,I:537,H:620,G:702,F:784,E:866,D:948,C:1031,B:1113};
+const YK={64:92,62:115,60:137,58:160,54:215,52:238,50:260,48:282,46:304,44:326,38:383,36:405,34:427,32:449,30:470,26:527,24:549,22:571,20:593,18:615,16:637,12:694,10:716,8:738,6:760,4:782,2:804};
+const AY={1:810,2:784,3:762,4:740,5:678,9:615,11:572,12:527,15:472,17:438,19:393,20:365,22:338,23:304,26:249};
+const OV={"B-30":[1113,445],"K-45":[396,290],"E-47":[889,238],"E-45":[889,287],"C-58":[1031,138],"F-21":[808,540],"H-21":[643,532],"J-30":[455,449],"K-08":[372,700],"C-05":[1054,717],"E-06":[866,735],"H-01":[630,750],"C-16":[1031,622]};
+const RC=[[4,232,26,70,144],[4,303,26,69,144],[4,373,26,69,144],[4,444,26,69,144],[4,514,26,70,144],[4,585,26,69,144],[4,656,26,69,144],[1,756,26,70,21],[1,844,26,22,21],[1,867,26,22,21],[1,891,26,22,21],[1,914,26,23,21],[1,962,26,23,21],[1,986,26,22,21],[1,1009,26,22,21],[1,1033,26,22,21],[1,1056,26,22,21],[1,1080,26,22,21],[1,1103,26,22,21],[1,1127,26,22,21],[1,1150,26,23,21],[1,1185,60,23,21],[1,773,82,22,21],[1,797,82,23,21],[1,856,82,22,66],[1,879,82,22,21],[1,938,82,22,21],[1,962,82,22,21],[1,1021,82,22,21],[1,1044,82,22,21],[1,1103,82,23,21],[1,1127,82,22,21],[1,1185,82,23,21],[1,938,104,22,22],[1,1021,104,22,66],[1,1044,104,22,33],[1,1127,104,22,22],[1,1185,104,23,22],[1,773,105,22,21],[1,797,105,23,21],[1,879,105,22,21],[1,962,105,22,66],[1,1103,105,23,21],[1,773,127,23,21],[1,797,127,23,21],[1,879,127,23,21],[1,938,127,22,21],[1,1103,127,23,21],[1,1127,127,22,21],[1,1185,127,23,21],[1,1044,138,22,32],[1,773,149,23,21],[1,797,149,23,21],[1,856,149,22,21],[1,879,149,22,21],[1,938,149,22,21],[1,1103,149,23,21],[1,1127,149,22,21],[1,1185,149,23,21],[1,1185,171,23,21],[1,1185,194,23,21],[3,267,205,34,44],[1,303,205,22,21],[1,361,205,23,21],[1,385,205,22,21],[1,444,205,22,21],[1,467,205,23,44],[1,526,205,22,21],[1,550,205,22,21],[1,609,205,22,21],[1,632,205,22,21],[1,691,205,23,21],[1,715,205,22,33],[1,773,205,22,33],[1,797,205,23,33],[1,856,205,22,66],[1,879,205,23,66],[1,938,205,22,33],[1,962,205,22,99],[1,1021,205,22,21],[1,1044,205,22,44],[1,1103,205,23,21],[1,1127,205,22,21],[1,1185,216,23,21],[1,303,227,22,21],[1,361,227,23,21],[1,385,227,23,21],[1,444,227,22,21],[1,526,227,22,21],[1,550,227,22,21],[1,609,227,22,21],[1,632,227,22,21],[1,691,227,23,44],[1,1021,227,22,21],[1,1103,227,23,21],[1,1127,227,22,21],[1,715,238,22,33],[1,773,238,22,21],[1,797,238,23,21],[1,938,238,22,66],[1,1185,238,23,21],[1,303,250,22,21],[1,361,250,22,21],[1,385,250,23,66],[1,444,250,22,32],[1,526,250,22,21],[1,550,250,22,43],[1,609,250,22,21],[1,632,250,22,21],[1,1044,250,22,21],[1,1103,250,23,21],[1,1127,250,22,21],[1,197,255,34,32],[1,303,272,22,21],[1,361,272,23,33],[1,526,272,22,21],[1,609,272,22,21],[1,632,272,22,21],[1,691,272,23,21],[1,715,272,22,33],[1,856,272,22,32],[1,879,272,22,33],[1,1044,272,22,32],[1,1103,272,23,21],[1,1127,272,22,21],[1,773,283,23,55],[1,444,283,22,21],[1,1185,283,23,43],[1,197,289,34,43],[3,267,294,34,43],[1,303,294,22,21],[1,526,294,22,21],[2,550,294,22,21],[1,609,294,22,21],[1,632,294,22,21],[1,691,294,23,21],[1,797,294,23,43],[1,1103,294,23,21],[1,1127,294,22,21],[1,361,305,23,33],[1,444,305,22,33],[1,467,305,22,33],[1,715,305,22,33],[1,856,305,22,32],[1,879,305,22,32],[1,938,305,22,32],[1,962,305,22,32],[1,1021,305,22,32],[1,1044,305,22,32],[1,303,316,22,22],[1,526,316,22,21],[1,550,316,22,21],[1,609,316,22,22],[1,632,316,22,22],[1,1103,316,23,21],[1,1127,316,22,21],[1,385,317,23,21],[1,691,317,23,21],[1,1185,328,23,21],[1,1185,350,23,32],[1,208,355,23,33],[3,267,372,34,66],[1,303,372,22,21],[1,361,372,23,21],[2,385,372,23,21],[2,444,372,22,21],[2,467,372,22,21],[1,526,372,22,32],[1,550,372,22,32],[1,609,372,22,21],[2,632,372,22,21],[1,691,372,23,21],[2,715,372,22,21],[1,773,372,23,21],[1,797,372,23,21],[1,856,372,22,21],[1,879,372,22,21],[1,938,372,22,21],[1,962,372,22,21],[1,1021,372,22,21],[1,1044,372,22,21],[1,1103,372,23,32],[1,1127,372,22,32],[1,1185,383,23,21],[1,208,389,23,33],[1,361,394,23,22],[1,385,394,23,22],[1,632,394,22,44],[1,691,394,23,66],[1,856,394,22,21],[1,879,394,22,21],[2,938,394,22,21],[1,962,394,22,21],[2,303,395,22,21],[2,444,395,22,21],[2,467,395,22,21],[1,609,395,22,21],[1,715,395,22,21],[1,773,395,22,32],[1,797,395,23,32],[1,1021,395,22,21],[1,1044,395,22,21],[1,526,406,22,21],[1,550,406,22,21],[1,1103,406,22,77],[1,1127,406,22,21],[1,302,417,23,21],[1,361,417,23,21],[1,385,417,23,21],[1,444,417,22,66],[1,467,417,23,66],[2,609,417,22,21],[1,715,417,22,66],[1,856,417,22,66],[1,879,417,22,66],[1,938,417,22,21],[1,962,417,22,21],[2,1021,417,22,33],[1,1044,417,22,21],[1,1127,428,22,33],[1,1185,428,23,21],[1,526,428,22,21],[1,550,428,22,21],[1,773,428,23,55],[1,797,428,23,21],[3,267,439,34,43],[1,303,439,22,21],[1,361,439,23,21],[2,385,439,23,21],[1,609,439,22,21],[1,632,439,22,21],[2,938,439,22,21],[1,962,439,22,21],[1,1044,439,22,21],[1,526,450,22,33],[1,550,450,22,33],[2,797,450,23,33],[1,1021,450,22,33],[1,1185,450,23,43],[1,303,461,22,21],[1,361,461,22,21],[1,385,461,23,21],[1,609,461,22,22],[1,632,461,22,22],[1,691,461,23,22],[1,938,461,22,22],[1,962,461,22,22],[1,1044,461,22,22],[1,1127,461,22,21],[1,1185,495,23,66],[3,267,517,34,43],[1,303,517,22,77],[1,361,517,23,66],[1,385,517,23,66],[1,444,517,22,21],[1,467,517,22,32],[1,526,517,22,32],[1,550,517,22,32],[1,609,517,22,66],[1,632,517,22,32],[1,691,517,23,21],[2,715,517,22,21],[1,773,517,22,21],[1,797,517,23,44],[1,856,517,22,32],[1,879,517,23,32],[1,938,517,22,32],[2,962,517,22,32],[1,1021,517,22,32],[1,1044,517,22,66],[1,1103,517,46,133],[1,444,539,22,21],[1,691,539,23,21],[1,715,539,22,21],[1,773,540,23,32],[1,526,551,46,99],[1,632,551,22,32],[1,856,551,22,99],[1,879,551,23,32],[1,938,551,22,32],[1,962,551,22,32],[1,444,562,22,21],[1,691,562,23,21],[1,715,562,22,21],[1,1185,562,23,21],[1,444,584,22,21],[1,691,584,23,21],[1,715,584,22,21],[1,361,584,46,66],[1,609,584,22,66],[1,632,584,22,32],[1,879,584,22,32],[1,938,584,22,32],[1,962,584,22,32],[1,1044,584,22,66],[1,303,595,22,21],[1,773,595,23,21],[1,797,595,23,32],[1,1021,595,22,55],[3,267,606,34,44],[1,444,606,22,21],[1,467,606,22,21],[1,691,606,23,21],[1,715,606,22,21],[1,1185,606,23,21],[1,303,618,22,32],[1,632,618,22,32],[1,773,618,23,32],[1,879,618,23,32],[1,938,618,22,32],[1,962,618,22,32],[1,444,629,22,21],[1,467,629,22,21],[1,691,629,23,21],[2,715,629,22,21],[1,797,629,23,21],[1,1185,629,23,99],[3,208,685,34,43],[1,279,685,22,32],[1,303,685,22,32],[1,361,685,22,32],[1,385,685,23,32],[1,444,685,22,21],[1,467,685,22,21],[1,526,685,22,21],[1,550,685,22,21],[1,609,685,46,133],[1,691,685,23,21],[1,715,685,22,32],[1,773,685,22,21],[1,797,685,23,21],[1,856,685,22,32],[1,879,685,22,32],[1,938,685,22,32],[1,962,685,22,32],[1,1021,685,22,32],[1,1044,685,22,66],[1,1103,685,23,21],[1,1127,685,22,43],[1,444,707,22,21],[1,467,707,22,21],[1,526,707,22,21],[1,550,707,22,21],[1,691,707,23,66],[1,773,707,22,21],[1,797,707,23,21],[1,1103,707,23,21],[1,303,718,22,33],[1,361,718,23,33],[1,385,718,23,33],[1,715,718,22,33],[1,856,718,22,33],[1,879,718,22,33],[1,938,718,22,33],[1,962,718,22,33],[1,1021,718,22,33],[1,279,718,22,32],[3,208,729,34,43],[1,444,729,22,21],[1,467,729,22,21],[1,526,729,22,21],[1,550,729,22,21],[1,773,729,22,21],[1,797,729,23,21],[1,1103,729,23,21],[1,1127,729,22,21],[1,1185,729,23,21],[1,279,751,22,33],[1,303,751,22,33],[1,361,751,22,66],[1,385,751,23,33],[1,444,751,22,21],[1,467,751,22,21],[1,526,751,22,21],[1,550,751,22,21],[1,715,751,22,33],[1,773,751,22,21],[1,797,751,23,21],[1,856,751,22,66],[1,879,751,22,33],[1,938,751,22,33],[1,962,751,22,33],[1,1021,751,22,66],[1,1044,751,22,33],[1,1103,751,23,21],[1,1127,751,22,21],[1,1185,751,23,22],[3,208,774,34,44],[1,444,774,22,21],[1,467,774,22,21],[1,526,774,22,21],[1,550,774,22,21],[1,691,774,23,44],[1,773,774,22,21],[1,797,774,23,21],[1,1103,774,23,21],[1,1127,774,22,21],[1,1185,774,23,21],[1,279,785,23,33],[1,303,785,22,33],[1,715,785,22,33],[1,879,785,22,33],[1,938,785,22,33],[1,962,785,22,33],[1,1044,785,22,33],[1,385,785,23,32],[1,1185,796,23,33],[1,444,796,22,21],[1,467,796,22,21],[1,526,796,22,21],[1,550,796,22,21],[1,773,796,23,21],[1,797,796,23,21],[1,1103,796,23,21],[1,1127,796,22,21]];
+const apx=no=>{if(OV[no])return OV[no];const L=no[0],n=+no.slice(2);if(L==="A")return[1196,AY[n]||500];const x=n%2?XE[L]+23:XE[L];return[x,YK[n%2?n+1:n]]};
+const cellOf=no=>{const[x,y]=apx(no);let r=RC.find(r=>x>=r[1]&&x<=r[1]+r[3]&&y>=r[2]&&y<=r[2]+r[4]);if(!r)r=RC.reduce((a,b)=>Math.hypot(b[1]+b[3]/2-x,b[2]+b[4]/2-y)<Math.hypot(a[1]+a[3]/2-x,a[2]+a[4]/2-y)?b:a);return r};
+const CELL={};const pos=no=>{const r=CELL[no]||(CELL[no]=cellOf(no));return[r[1]+r[3]/2,r[2]+r[4]/2]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let favs=[];try{favs=JSON.parse(localStorage.getItem("knitfav")||"[]")}catch(e){}
+const saveFav=()=>{try{localStorage.setItem("knitfav",JSON.stringify(favs))}catch(e){}};
+const byId=Object.fromEntries(B.map(b=>[b.id,b]));
+const groups={};B.forEach(b=>(groups[b.no]=groups[b.no]||[]).push(b));
+
+/* map */
+const svg=document.getElementById("map");const NS="http://www.w3.org/2000/svg";
+let base='';
+base+='<rect x="225" y="15" width="992" height="834" rx="4" fill="var(--bg)" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>';
+base+='<rect x="42" y="222" width="188" height="265" fill="#f5c8c8" fill-opacity=".7"/><text class="zone" x="120" y="360" text-anchor="middle" fill="currentColor">카페테리아</text>';
+base+='<rect x="42" y="489" width="188" height="132" fill="#f7f7cc" fill-opacity=".8"/><text class="zone" x="120" y="560" text-anchor="middle" fill="currentColor">세미나장</text>';
+const FILL={1:"var(--cell)",2:"#83cfeb",3:"#f3a74f",4:"#a4d0a8"};
+base+=RC.map(r=>`<rect x="${r[1]}" y="${r[2]}" width="${r[3]-1}" height="${r[4]-1}" fill="${FILL[r[0]]}" ${r[0]>1?'fill-opacity=".75"':''}/>`).join("");
+["P-13","P-14","P-15","P-16","P-17","P-18","P-19"].forEach((t,i)=>{base+=`<text class="lab" x="${267+i*70.6}" y="102" text-anchor="middle">${t}</text>`});
+[[270,262],[481,262],[801,262],[1012,262],[270,563],[481,563],[801,563],[1012,563]].forEach(([x,y])=>{base+=`<rect x="${x}" y="${y}" width="19" height="19" fill="currentColor" opacity=".75"/>`});
+Object.entries(XE).forEach(([L,x])=>{base+=`<text class="lab" x="${x+12}" y="${"FEDCB".includes(L)?77:199}" text-anchor="middle">${L}</text>`});
+base+='<text class="lab" x="1196" y="55" text-anchor="middle">A</text>';
+base+='<rect x="320" y="852" width="128" height="16" fill="#c8202f"/><text x="384" y="864" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">출입구</text>';
+base+='<rect x="850" y="852" width="128" height="16" fill="#c8202f"/><text x="914" y="864" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">출입구</text>';
+base+='<text x="644" y="864" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">서비스센터</text>';
+let mk='';Object.entries(groups).forEach(([no,bs])=>{const r=CELL[no]||(CELL[no]=cellOf(no));const[x,y]=pos(no);mk+=`<g class="mk" data-no="${no}" tabindex="0" role="button" aria-label="${esc(no+' '+bs.map(b=>b.name).join(', '))}"><rect x="${r[1]-1}" y="${r[2]-1}" width="${r[3]+1}" height="${r[4]+1}" rx="2"/><text x="${x}" y="${y+3.5}" text-anchor="middle">${no.slice(2)}${bs.length>1?"+":""}</text></g>`});
+svg.innerHTML='<g color="currentColor">'+base+'</g><g id="rpath"></g><g id="mks">'+mk+'</g><g id="rsteps"></g><circle id="pl" class="pulse" r="0" cx="-99" cy="-99"/>';
+const mks=[...svg.querySelectorAll(".mk")];
+
+/* pan & zoom */
+const W0=1252,H0=888;let vb={x:0,y:0,w:W0,h:H0};
+const box=document.getElementById("mapbox");
+const ratio=()=>{const r=svg.getBoundingClientRect();return r.width?r.height/r.width:H0/W0};
+const HOME=()=>innerWidth<1000?[150,10,1072,872]:[0,0,W0,H0];
+const fit=([x,y,w,h])=>{const Rr=ratio();if(h/w>Rr){vb.w=h/Rr}else{vb.w=w}vb.h=vb.w*Rr;vb.x=x+w/2-vb.w/2;vb.y=y+h/2-vb.h/2;setVB()};
+const setVB=()=>{const minW=180;vb.w=Math.max(minW,Math.min(W0*1.4,vb.w));vb.h=vb.w*ratio();vb.x=Math.max(-W0*.2,Math.min(W0-vb.w*.8,vb.x));vb.y=Math.max(-H0*.2,Math.min(H0-vb.h*.8,vb.y));svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)};
+const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect();const s=Math.max(vb.w/r.width,vb.h/r.height);const ox=(r.width*s-vb.w)/2,oy=(r.height*s-vb.h)/2;return[vb.x-ox+(cx-r.left)*s,vb.y-oy+(cy-r.top)*s,s]};
+const zoomAt=(f,cx,cy)=>{const[sx,sy]=toSvg(cx,cy);vb.x=sx-(sx-vb.x)*f;vb.y=sy-(sy-vb.y)*f;vb.w*=f;setVB()};
+const center=()=>{const r=svg.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+document.getElementById("zin").onclick=()=>zoomAt(.7,...center());
+document.getElementById("zout").onclick=()=>zoomAt(1.4,...center());
+document.getElementById("zreset").onclick=()=>fit(HOME());
+svg.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.deltaY>0?1.15:.87,e.clientX,e.clientY)},{passive:false});
+const pts=new Map();let moved=0,pinch0=null;
+svg.addEventListener("pointerdown",e=>{document.getElementById("hint").style.display="none";svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(pts.size===2){const[a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1])}svg.classList.add("drag")});
+svg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];
+  if(pts.size===1){const s=toSvg(0,0)[2];vb.x-=dx*s;vb.y-=dy*s;moved+=Math.abs(dx)+Math.abs(dy);setVB()}
+  pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2&&pinch0){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(pinch0/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch0=d;moved+=10}});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=null;if(!pts.size)svg.classList.remove("drag")};
+svg.addEventListener("pointerup",e=>{let t=e.target.closest&&e.target.closest(".mk");up(e);if(moved>=8)return;if(!t){const[sx,sy,s]=toSvg(e.clientX,e.clientY);let best=null,bd=22*s;mks.forEach(m=>{if(m.classList.contains("dim"))return;const[x,y]=pos(m.dataset.no);const d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;best=m}});t=best}if(t)openNo(t.dataset.no)});
+svg.addEventListener("pointercancel",up);
+svg.addEventListener("keydown",e=>{const t=e.target.closest(".mk");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openNo(t.dataset.no)}});
+const focusNo=no=>{touched=true;const[x,y]=pos(no);vb.w=360;vb.h=vb.w*ratio();vb.x=x-vb.w/2;vb.y=y-vb.h/2;setVB();const pl=document.getElementById("pl");pl.setAttribute("cx",x);pl.setAttribute("cy",y);mks.forEach(m=>m.classList.toggle("hit",m.dataset.no===no))};
+
+/* filters & list */
+let cat="전체",qv="";
+const match=b=>{if(cat==="찜한 부스"&&!favs.includes(b.id))return false;if(cat!=="전체"&&cat!=="찜한 부스"&&!b.cat.includes(cat))return false;if(!qv)return true;const s=(b.no+b.no.replace("-","")+b.name+b.ig+b.intro+b.pr.join(" ")+b.ev.join(" ")).toLowerCase();return qv.split(/\s+/).every(w=>s.includes(w))};
+const chips=document.getElementById("chips");
+chips.innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+chips.onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;chips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};
+const card=b=>`<button class="bc" type="button" data-id="${b.id}"><span class="no">${b.no}</span><span><h3>${esc(b.name)}${favs.includes(b.id)?" ★":""}</h3><p>${esc(b.ev[0]||b.intro)}</p><span class="tagrow">${b.cat.map(c=>`<span class="tag">${c}</span>`).join("")}${b.ev.length?'<span class="tag hot">페어 혜택</span>':""}</span></span></button>`;
+const grid=document.getElementById("grid");
+const render=()=>{const list=B.filter(match);grid.innerHTML=list.length?list.map(card).join(""):'<p class="empty">조건에 맞는 부스 없음</p>';document.getElementById("count").textContent=`${list.length}곳 / 전체 ${B.length}곳`;
+  const base=cat==="전체"?"뜨개 부스 전체":cat==="찜한 부스"?"찜한 부스":`${cat} 부스`;document.getElementById("ltitle").textContent=qv?`${cat==="전체"?"":base+" · "}'${q.value.trim()}' 검색 결과`:base;
+  mks.forEach(m=>{const bs=groups[m.dataset.no];m.classList.toggle("dim",!bs.some(match));m.classList.toggle("fav",bs.some(b=>favs.includes(b.id)))})};
+grid.onclick=e=>{const b=e.target.closest(".bc");if(b)openId(b.dataset.id,true)};
+
+/* search suggestions */
+const q=document.getElementById("q"),sug=document.getElementById("sug");let si=-1;
+const sugList=()=>{const v=q.value.trim().toLowerCase();if(!v)return[];return B.filter(b=>(b.no+b.no.replace("-","")+b.name+b.ig).toLowerCase().includes(v.replace(/\s/g,""))||b.name.toLowerCase().includes(v)).slice(0,8)};
+const drawSug=()=>{const l=sugList();sug.style.display=l.length?"block":"none";sug.innerHTML=l.map((b,i)=>`<button type="button" role="option" class="${i===si?"on":""}" data-id="${b.id}"><b>${b.no}</b>${esc(b.name)}</button>`).join("")};
+q.addEventListener("input",()=>{qv=q.value.trim().toLowerCase();si=-1;drawSug();render()});
+q.addEventListener("keydown",e=>{const l=sugList();if(e.key==="ArrowDown"){si=Math.min(l.length-1,si+1);drawSug();e.preventDefault()}else if(e.key==="ArrowUp"){si=Math.max(0,si-1);drawSug();e.preventDefault()}else if(e.key==="Enter"){const b=l[si<0?0:si];if(b){sug.style.display="none";openId(b.id,true)}e.preventDefault()}else if(e.key==="Escape")sug.style.display="none"});
+sug.onclick=e=>{const b=e.target.closest("button");if(b){sug.style.display="none";openId(b.dataset.id,true)}};
+document.addEventListener("click",e=>{if(!e.target.closest(".sbox"))sug.style.display="none"});
+
+/* events */
+document.getElementById("ev").innerHTML=EV.map(v=>`<article><h3>${v.t}</h3><p>${v.d}</p><div class="go">${v.b.map(id=>`<button type="button" data-id="${id}">${byId[id].no} ${esc(byId[id].name)}</button>`).join("")}</div></article>`).join("");
+document.getElementById("ev").onclick=e=>{const b=e.target.closest("button[data-id]");if(b)openId(b.dataset.id,true)};
+
+/* sheet */
+const sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),sbody=document.getElementById("sbody");
+const li=a=>a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+const detail=b=>`<div class="bd" data-id="${b.id}"><div class="no">${b.no}</div><div class="bhead"><h3>${esc(b.name)}</h3><button type="button" class="fv${favs.includes(b.id)?" favon":""}" data-fav="${b.id}" aria-pressed="${favs.includes(b.id)}">${favs.includes(b.id)?"★ 찜함":"☆ 찜하기"}</button></div>${b.ig?`<div class="ig">@${esc(b.ig)}</div>`:""}<p class="intro">${esc(b.intro)}</p>
+ ${b.ev.length?`<h4>이번 페어 이벤트·할인</h4>${li(b.ev)}`:""}${b.pr.length?`<h4>소개 상품</h4>${li(b.pr)}`:""}${b.note?`<p class="note">${esc(b.note)}</p>`:""}${(SRC[b.id]||[]).length?"<h4>출처</h4>":""}<ul>${(SRC[b.id]||[]).map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
+ <div class="acts">${b.ig?`<a class="pri" href="https://www.instagram.com/${encodeURIComponent(b.ig)}/" target="_blank" rel="noopener">인스타그램</a>`:""}${b.links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}<button type="button" data-map="${b.no}">지도에서 보기</button></div></div>`;
+let lastFocus=null;
+const show=(bs,title)=>{lastFocus=document.activeElement;document.getElementById("shTitle").textContent=title;sbody.innerHTML=bs.map(detail).join("");sbody.scrollTop=0;sheet.classList.add("on");scrim.classList.add("on");document.getElementById("shClose").focus()};
+const close=()=>{sheet.classList.remove("on");scrim.classList.remove("on");if(location.hash)history.replaceState(null,"",location.pathname+location.search);lastFocus&&lastFocus.focus&&lastFocus.focus()};
+const openNo=no=>{const bs=groups[no];show(bs,bs.length>1?`${no} 부스 (${bs.length}곳)`:"부스 정보");focusNo(no);try{history.replaceState(null,"","#"+bs[0].id)}catch(e){}};
+const openId=(id,fly)=>{const b=byId[id];if(!b)return;show([b],"부스 정보");if(fly)focusNo(b.no);try{history.replaceState(null,"","#"+id)}catch(e){}};
+document.getElementById("shClose").onclick=close;scrim.onclick=close;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))close()});
+sbody.onclick=e=>{const m=e.target.closest("[data-map]");if(m){close();focusNo(m.dataset.map);const mb=document.getElementById("mapbox");window.scrollTo({top:mb.getBoundingClientRect().top+scrollY-(barH()+8),behavior:"smooth"});return}
+  const f=e.target.closest("[data-fav]");if(f){const id=f.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];saveFav();f.classList.toggle("favon",favs.includes(id));f.setAttribute("aria-pressed",favs.includes(id));f.textContent=favs.includes(id)?"★ 찜함":"☆ 찜하기";render()}};
+const fromHash=()=>{const h=location.hash.slice(1);if(byId[h])openId(h,true)};
+window.addEventListener("hashchange",fromHash);
+
+
+/* route */
+const AY2=[188,355,500,667,834];
+const acc=no=>{const[x,y]=pos(no);const L=no[0];if(L==="A")return[1167,y];const n=+no.slice(2);return[n%2?XE[L]+54:XE[L]-29,y]};
+const dist=(a,b)=>{if(Math.abs(a[0]-b[0])<2)return Math.abs(a[1]-b[1]);return Math.abs(a[0]-b[0])+Math.min(...AY2.map(c=>Math.abs(a[1]-c)+Math.abs(b[1]-c)))};
+const legPts=(a,b)=>{if(Math.abs(a[0]-b[0])<2)return[a,b];let bc=AY2[0],bd=1e9;AY2.forEach(c=>{const d=Math.abs(a[1]-c)+Math.abs(b[1]-c);if(d<bd){bd=d;bc=c}});return[a,[a[0],bc],[b[0],bc],b]};
+const solve=(start,nos)=>{const P=[start,...nos.filter(n=>n!==start)];const A=P.map(acc);const n=P.length;const D=A.map(a=>A.map(b=>dist(a,b)));
+  let ord=[0];const left=new Set([...Array(n).keys()].slice(1));while(left.size){const c=ord[ord.length-1];let bi=-1,bd=1e9;left.forEach(j=>{if(D[c][j]<bd){bd=D[c][j];bi=j}});ord.push(bi);left.delete(bi)}
+  const len=o=>o.reduce((s,v,i)=>i?s+D[o[i-1]][v]:0,0);
+  let imp=true;while(imp){imp=false;for(let i=1;i<n-1;i++)for(let k=i+1;k<n;k++){const a=ord[i-1],b=ord[i],c=ord[k],d=k+1<n?ord[k+1]:null;const before=D[a][b]+(d!==null?D[c][d]:0),after=D[a][c]+(d!==null?D[b][d]:0);if(after<before-0.5){ord=[...ord.slice(0,i),...ord.slice(i,k+1).reverse(),...ord.slice(k+1)];imp=true}}}
+  /* or-opt: move single stop */
+  imp=true;while(imp){imp=false;for(let i=1;i<n;i++){const o=ord.slice();const v=o.splice(i,1)[0];let best=len(ord),bj=-1;for(let j=1;j<=o.length;j++){const t=[...o.slice(0,j),v,...o.slice(j)];const L2=len(t);if(L2<best-0.5){best=L2;bj=j}}if(bj>0){o.splice(bj,0,v);ord=o;imp=true}}}
+  return{seq:ord.map(i=>P[i]),len:len(ord)}};
+let rsel=new Set(B.map(b=>b.id));try{const r=JSON.parse(localStorage.getItem("knitroute")||"null");if(r&&r.sel)rsel=new Set(r.sel.filter(id=>byId[id]))}catch(e){}
+let rstartV=(()=>{try{return (JSON.parse(localStorage.getItem("knitroute")||"{}").start)||"A-02"}catch(e){return"A-02"}})();
+const saveR=()=>{try{localStorage.setItem("knitroute",JSON.stringify({sel:[...rsel],start:rstartV}))}catch(e){}};
+const nosSorted=Object.keys(groups).sort((a,b)=>a[0]===b[0]?(+a.slice(2))-(+b.slice(2)):a<b?-1:1);
+const rstart=document.getElementById("rstart");
+rstart.innerHTML=nosSorted.map(no=>`<option value="${no}">${no} ${esc(groups[no].map(b=>b.name).join(" · "))}</option>`).join("");
+if(groups[rstartV])rstart.value=rstartV;
+rstart.onchange=()=>{rstartV=rstart.value;saveR()};
+const picks=document.getElementById("picks");
+const drawPicks=()=>{picks.innerHTML=[...B].sort((a,b)=>nosSorted.indexOf(a.no)-nosSorted.indexOf(b.no)).map(b=>`<label><input type="checkbox" value="${b.id}" ${rsel.has(b.id)?"checked":""}><span><b>${b.no}</b>${esc(b.name)}</span></label>`).join("");document.getElementById("rcnt").textContent=`${rsel.size}곳 선택`};
+picks.onchange=e=>{const c=e.target;if(c.type!=="checkbox")return;c.checked?rsel.add(c.value):rsel.delete(c.value);document.getElementById("rcnt").textContent=`${rsel.size}곳 선택`;saveR()};
+document.getElementById("rall").onclick=()=>{rsel=new Set(B.map(b=>b.id));drawPicks();saveR()};
+document.getElementById("rnone").onclick=()=>{rsel=new Set();drawPicks();saveR()};
+document.getElementById("rfav").onclick=()=>{rsel=new Set(favs);drawPicks();saveR()};
+const rres=document.getElementById("rres");
+const clearRoute=()=>{document.getElementById("rpath").innerHTML="";document.getElementById("rsteps").innerHTML="";rres.innerHTML='<p class="sum">동선 생성 후 방문 순서 표시</p>'};
+document.getElementById("rgo").onclick=()=>{
+  const start=rstart.value;const nos=[...new Set([...rsel].map(id=>byId[id].no))];
+  if(!nos.filter(n=>n!==start).length){rres.innerHTML='<p class="sum">방문 부스 1곳 이상 선택 필요</p>';return}
+  const {seq,len}=solve(start,nos);
+  let pts=[];for(let i=1;i<seq.length;i++){const l=legPts(acc(seq[i-1]),acc(seq[i]));pts.push(...(i>1?l.slice(1):l))}
+  const step=seq.map(no=>[no,acc(no)]);
+  const conn=seq.map(no=>{const[ax,ay]=acc(no);const[x,y]=pos(no);return`M${ax} ${ay}L${x} ${y}`}).join("");
+  document.getElementById("rpath").innerHTML=`<polyline class="rp" points="${pts.map(p=>p.join(",")).join(" ")}"/><path class="rp" style="stroke-width:2" d="${conn}"/>`;
+  document.getElementById("rsteps").innerHTML=seq.map((no,i)=>{const r=CELL[no];const cx=r[1]+r[3]-1,cy=r[2]+1;return`<g class="rs"><circle cx="${cx}" cy="${cy}" r="8.5"/><text x="${cx}" y="${cy+3.8}" text-anchor="middle">${i+1}</text></g>`}).join("");
+  rres.innerHTML=`<p class="sum">방문 순서 · ${seq.length}곳</p><ol>${seq.map((no,i)=>`<li><i>${i+1}</i><button type="button" data-no="${no}"><b>${no}</b>${esc(groups[no].map(b=>b.name).join(" · "))}</button></li>`).join("")}</ol><div class="acts"><button type="button" id="rclear">동선 지우기</button></div>`;
+  fit(HOME());const mb=document.getElementById("mapbox");window.scrollTo({top:mb.getBoundingClientRect().top+scrollY-(barH()+8),behavior:"smooth"});
+};
+rres.onclick=e=>{if(e.target.closest("#rclear")){clearRoute();return}const b=e.target.closest("[data-no]");if(b)openNo(b.dataset.no)};
+drawPicks();
+
+/* tabs */
+const tabBtns=[...document.querySelectorAll('.tabs button')];
+const showTab=id=>{tabBtns.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===id));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==id);try{localStorage.setItem("knittab",id)}catch(e){}};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;showTab(b.dataset.t);const tb=document.querySelector('.tabs');if(innerWidth<1000){const top=tb.parentElement.querySelector('.panel:not([hidden])').getBoundingClientRect().top;if(top<barH()+52)window.scrollTo({top:scrollY+top-barH()-60})}};
+document.querySelector('.tabs').onkeydown=e=>{const i=tabBtns.indexOf(document.activeElement);if(i<0)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=tabBtns[(i+(e.key==="ArrowRight"?1:2))%3];n.focus();showTab(n.dataset.t)}};
+try{const t=localStorage.getItem("knittab");if(t&&document.getElementById(t))showTab(t)}catch(e){}
+const barEl=document.querySelector(".bar");const barH=()=>barEl.getBoundingClientRect().height;
+const setBar=()=>document.documentElement.style.setProperty("--barH",barH()+"px");setBar();
+let touched=false;["pointerdown","wheel"].forEach(t=>svg.addEventListener(t,()=>touched=true,{passive:true}));document.querySelector(".zoom").addEventListener("click",()=>touched=true);
+const rob=new ResizeObserver(()=>{setBar();touched?setVB():fit(HOME())});rob.observe(barEl);rob.observe(svg);
+render();fit(HOME());fromHash();
+}
+</script>
+</body>
+</html>
