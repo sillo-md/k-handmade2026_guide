@@ -195,10 +195,10 @@ footer p{margin:0 0 6px}
 </style>
 <section class="route panel" id="p-route" role="tabpanel" hidden><div class="wrap">
   <h2>최소 동선 짜기</h2>
-  <p class="sub">시작 부스 + 방문 부스 선택 → 통로 기준 최단 순서 계산 · 지도에 경로 표시</p>
+  <p class="sub">내 현재 위치 + 방문 부스 선택 → 통로 기준 최단 순서 계산 · 지도에 경로 표시</p>
   <div class="rgrid">
     <div class="rbox">
-      <label class="lb" for="rstart">시작 부스</label>
+      <label class="lb" for="rstart">내 현재 위치</label>
       <select id="rstart"></select>
       <div class="rtools"><b id="rcnt"></b><button class="sm" type="button" id="rall">전체 선택</button><button class="sm" type="button" id="rnone">전체 해제</button><button class="sm" type="button" id="rfav">찜한 부스만</button></div>
       <div class="presets" id="presets"><span>카테고리 추가</span></div>
@@ -244,7 +244,7 @@ footer p{margin:0 0 6px}
 @media(min-width:900px){.sheet{left:auto;top:0;width:440px;max-height:none;border-radius:0;transform:translateX(105%)}}
 .shead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 .shead b{font-size:14px;color:var(--mute)}
-.shead button{width:44px;height:44px;border:0;background:var(--card);border-radius:12px;font-size:20px}
+.shead button{display:grid;place-items:center;padding:0;width:44px;height:44px;border:0;background:var(--card);border-radius:12px;font-size:20px}
 .sbody{overflow:auto;padding:16px 18px 28px}
 .bd+.bd{border-top:6px solid var(--card);margin-top:22px;padding-top:22px}
 .bd .no{font-size:15px}
@@ -267,12 +267,16 @@ footer p{margin:0 0 6px}
 .fab b{font-size:12px;font-weight:700;color:#7b4fd6;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
 .fab i{position:relative;width:58px;height:58px;border-radius:50%;background:#7b4fd6;display:grid;place-items:center;box-shadow:0 6px 18px rgba(60,30,120,.35)}
 .fab em{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:99px;background:var(--red);color:#fff;font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}
+.fab em[hidden]{display:none}
 .fav-ov{position:fixed;inset:0;z-index:15;background:var(--bg);overflow:auto;padding:16px 16px 100px}
 .fav-ov[hidden]{display:none}
 .fav-ov .in{max-width:560px;margin:0 auto}
 .fav-ov h2{font-size:17px;margin:4px 0 10px}
-.fmap{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
-.fmap svg{display:block;width:100%;height:auto}
+.fmap{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;aspect-ratio:1072/872;max-height:62vh;touch-action:none}
+.fmap svg{display:block;width:100%;height:100%;cursor:grab}
+.fmap .zoom{top:auto;bottom:8px;right:8px;grid-auto-flow:column}
+.fmap .zoom button{width:40px;height:40px;font-size:20px}
+.fp,.fs,.rp,.rs{pointer-events:none}
 .fp{fill:none;stroke:#e0218a;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
 .fs circle{fill:#e0218a;stroke:#fff;stroke-width:2}.fs text{font:700 11px "Noto Sans KR",sans-serif;fill:#fff}
 .fav-ov label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
@@ -283,26 +287,26 @@ footer p{margin:0 0 6px}
 .fol button{border:0;background:none;text-align:left;padding:0;font-size:15px}
 .fol b{color:var(--red);margin-right:6px}
 .fempty{color:var(--mute);font-size:15px;padding:20px 0}
-.fclose{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:16;width:58px;height:58px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.fclose{display:grid;place-items:center;padding:0;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:16;width:58px;height:58px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .fav-ov[hidden]+.fclose{display:none}
 </style>
 <button class="fab" type="button" id="fab" aria-label="찜한 부스 동선 보기"><b>찜 동선</b><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2 0 3.3 1 4.4 2.5C12.1 6 13.4 5 15.4 5 19 5 21.1 8.6 19.6 11.9 17.5 16.4 12 21 12 21z"/></svg><em id="fabn" hidden>0</em></i></button>
 <div class="fav-ov" id="favov" role="dialog" aria-modal="true" aria-label="찜한 부스 동선" hidden><div class="in">
   <h2>찜한 부스 동선</h2>
-  <div class="fmap"><svg id="fmap" viewBox="150 10 1072 872" role="img" aria-label="찜한 부스 동선 지도"></svg></div>
+  <div class="fmap"><svg id="fmap" viewBox="150 10 1072 872" role="img" aria-label="찜한 부스 동선 지도"></svg><div class="zoom"><button type="button" id="fzin" aria-label="확대">+</button><button type="button" id="fzout" aria-label="축소">−</button><button type="button" id="fzreset" aria-label="전체 보기" style="font-size:14px">전체</button></div></div>
   <div id="fbody"></div>
 </div></div>
-<button class="fclose" type="button" id="fclose" aria-label="닫기">✕</button>
+<button class="fclose" type="button" id="fclose" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="sheet" aria-modal="true" role="dialog" aria-label="부스 정보">
-  <div class="shead"><b id="shTitle">부스 정보</b><button id="shClose" aria-label="닫기">✕</button></div>
+  <div class="shead"><b id="shTitle">부스 정보</b><button id="shClose" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sbody" id="sbody"></div>
 </aside>
 
 <script>
 {
 const B = [
- {id:"a02",no:"A-02",name:"니들어스",ig:"needleus_kr",cat:["도안"],intro:"뜨개 도안 전용 디지털 뷰어 개발 브랜드. 무료 빈티지 도안·인형옷 도안 제공",ev:[],pr:[],note:"최근 게시물에 페어 할인·이벤트 공지 없음",links:[["홈페이지","https://needleus.com"]]},
+ {id:"a02",no:"A-02",name:"니들어스",ig:"needleus_kr",cat:["패키지·도안"],intro:"뜨개 도안 전용 디지털 뷰어 개발 브랜드. 무료 빈티지 도안·인형옷 도안 제공",ev:[],pr:[],note:"최근 게시물에 페어 할인·이벤트 공지 없음",links:[["홈페이지","https://needleus.com"]]},
  {id:"a05",no:"A-05",name:"실곳간",ig:"yarn_storeroom",cat:["손염색실","실·원사","도구·부자재"],intro:"손염색실·콘사·뜨개 부자재 판매, '뜨개 편의점'",ev:["핸드메이드페어 한정 컬러웨이: 봄꽃다발, 미리크리스마스","선공개 컬러웨이: 크레파스, 마시멜로우, 먹"],pr:["손염색실","콘사","뜨개 부자재"],links:[["스토어 링크","https://linkbio.co/yarnstoreroom"]]},
  {id:"a12",no:"A-12",name:"티티크",ig:"ttk.titik",cat:["실·원사","패키지·도안"],intro:"수작업 합사실 전문 브랜드",ev:["현장 구매 시 전 상품 15% 할인(부자재 제외)","새 실 '글리머'(작은 스팽글 실) 첫 공개","아뜰리에벨레브(J-30) 콜라보: 1만 원 이상 구매 시 러블리트리파우치 도안 증정"],pr:["시그니처 합사실, 크리스마스 합사실","꽃달 합사실, 솝실, 데이데이코튼, 잔디실, 썸머비즈타래","패키지: 비니, 블룸 와이드 스퀘어백, 레이어 스트링 파우치, 콜라보 패키지"],note:"가격표 미공개. 실은 길이가 아닌 무게로 판매. 페어 기간 성수 오프라인 숍 휴무",links:[["스토어","https://mkt.shopping.naver.com/link/68186cabefd7a65d55474b78"]]},
  {id:"a20",no:"A-20",name:"바늘노리",ig:"kanganori",cat:["인형·소품","패키지·도안"],intro:"코바늘 뜨개인형 공방(베베돌손뜨개 본원). 마지막 코엑스 페어가 될 것이라는 공지",ev:[],pr:["바늘노리 도안집","행운거북이 완제품 6,000원","네잎클로버 완제품 1,000원","아기오리(7cm) 완제품 20,000원 · DIY 15,000원(소량)"],links:[["홈페이지","https://www.bebedoll.co.kr"]]},
@@ -428,8 +432,8 @@ base+=RC.map(r=>`<rect x="${r[1]}" y="${r[2]}" width="${r[3]-1}" height="${r[4]-
 [[270,262],[481,262],[801,262],[1012,262],[270,563],[481,563],[801,563],[1012,563]].forEach(([x,y])=>{base+=`<rect x="${x}" y="${y}" width="19" height="19" fill="currentColor" opacity=".75"/>`});
 Object.entries(XE).forEach(([L,x])=>{base+=`<text class="lab" x="${x+12}" y="${"FEDCB".includes(L)?77:199}" text-anchor="middle">${L}</text>`});
 base+='<text class="lab" x="1196" y="55" text-anchor="middle">A</text>';
-base+='<rect x="320" y="852" width="128" height="16" fill="#c8202f"/><text x="384" y="864" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">출입구</text>';
-base+='<rect x="850" y="852" width="128" height="16" fill="#c8202f"/><text x="914" y="864" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">출입구</text>';
+base+='<rect x="320" y="852" width="128" height="16" fill="#c8202f"/><text x="384" y="864" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">왼쪽 출입구</text>';
+base+='<rect x="850" y="852" width="128" height="16" fill="#c8202f"/><text x="914" y="864" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">오른쪽 출입구</text>';
 base+='<text x="644" y="864" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">서비스센터</text>';
 let mk='';Object.entries(groups).forEach(([no,bs])=>{const r=CELL[no]||(CELL[no]=cellOf(no));const[x,y]=pos(no);mk+=`<g class="mk" data-no="${no}" tabindex="0" role="button" aria-label="${esc(no+' '+bs.map(b=>b.name).join(', '))}"><rect x="${r[1]-1}" y="${r[2]-1}" width="${r[3]+1}" height="${r[4]+1}" rx="2"/><text x="${x}" y="${y+3.5}" text-anchor="middle">${no.slice(2)}${bs.length>1?"+":""}</text></g>`});
 svg.innerHTML='<g color="currentColor">'+base+'</g><g id="rpath"></g><g id="mks">'+mk+'</g><g id="lbls"></g><g id="rsteps"></g><circle id="pl" class="pulse" r="0" cx="-99" cy="-99"/>';
@@ -481,7 +485,7 @@ const render=()=>{const list=B.filter(match);grid.innerHTML=list.length?list.map
   document.getElementById("favcnt").textContent=`찜 ${favs.length}곳`;
   const base=cat==="전체"?"뜨개 부스 전체":cat==="찜한 부스"?"찜한 부스":`${cat} 부스`;document.getElementById("ltitle").textContent=qv?`${cat==="전체"?"":base+" · "}'${q.value.trim()}' 검색 결과`:base;
   mks.forEach(m=>{const bs=groups[m.dataset.no];m.classList.toggle("dim",!bs.some(match));m.classList.toggle("fav",bs.some(b=>favs.includes(b.id)))});drawLbls()};
-const setFav=(ids,on)=>{const st=new Set(favs);ids.forEach(id=>on?st.add(id):st.delete(id));favs=B.map(b=>b.id).filter(id=>st.has(id));saveFav();render();if(typeof drawPre==="function")drawPre();if(typeof updFab==="function"){updFab();if(!favov.hidden)drawFav()}};
+const setFav=(ids,on)=>{const st=new Set(favs);ids.forEach(id=>on?st.add(id):st.delete(id));favs=B.map(b=>b.id).filter(id=>st.has(id));saveFav();render();if(typeof drawPicks==="function"&&typeof picks!=="undefined")drawPicks();if(typeof updFab==="function"){updFab();if(!favov.hidden)drawFav()}};
 grid.onclick=e=>{const f=e.target.closest("[data-lfav]");if(f){const id=f.dataset.lfav;setFav([id],!favs.includes(id));const nb=grid.querySelector(`[data-lfav="${id}"]`);if(nb)nb.focus();return}const b=e.target.closest(".bcm");if(b)openId(b.dataset.id,true)};
 document.getElementById("allfav").onclick=()=>{const list=B.filter(match);const allOn=list.every(b=>favs.includes(b.id));setFav(list.map(b=>b.id),!allOn)};
 
@@ -529,46 +533,76 @@ const solve=(start,nos)=>{const P=[start,...nos.filter(n=>n!==start)];const A=P.
   /* or-opt: move single stop */
   imp=true;while(imp){imp=false;for(let i=1;i<n;i++){const o=ord.slice();const v=o.splice(i,1)[0];let best=len(ord),bj=-1;for(let j=1;j<=o.length;j++){const t=[...o.slice(0,j),v,...o.slice(j)];const L2=len(t);if(L2<best-0.5){best=L2;bj=j}}if(bj>0){o.splice(bj,0,v);ord=o;imp=true}}}
   return{seq:ord.map(i=>P[i]),len:len(ord)}};
-let rsel=new Set(B.map(b=>b.id));try{const r=JSON.parse(localStorage.getItem("knitroute")||"null");if(r&&r.sel)rsel=new Set(r.sel.filter(id=>byId[id]))}catch(e){}
-let rstartV=(()=>{try{return (JSON.parse(localStorage.getItem("knitroute")||"{}").start)||"A-02"}catch(e){return"A-02"}})();
-const saveR=()=>{try{localStorage.setItem("knitroute",JSON.stringify({sel:[...rsel],start:rstartV,pre:typeof actPre==="undefined"?[]:[...actPre]}))}catch(e){}};
+const PRE=["손염색실","실·원사","도구·부자재","단추","패키지·도안","인형·소품","찜한 부스"];
+const CATSALL=PRE.slice(0,6);
+let actPre=new Set(CATSALL),manAdd=new Set(),manDel=new Set(),rsel=new Set();
+let rstartV="AUTO";
+try{const r=JSON.parse(localStorage.getItem("knitroute")||"null");if(r){if(r.v===2){actPre=new Set(r.pre||[]);manAdd=new Set(r.add||[]);manDel=new Set(r.del||[])}}}catch(e){}
+const inPre=b=>b.cat.some(c=>actPre.has(c))||(actPre.has("찜한 부스")&&favs.includes(b.id));
+const recalc=()=>{rsel=new Set(B.filter(b=>!manDel.has(b.id)&&(manAdd.has(b.id)||inPre(b))).map(b=>b.id))};recalc();
+const saveR=()=>{try{localStorage.setItem("knitroute",JSON.stringify({v:2,start:rstartV,pre:[...actPre],add:[...manAdd],del:[...manDel]}))}catch(e){}};
 const nosSorted=Object.keys(groups).sort((a,b)=>a[0]===b[0]?(+a.slice(2))-(+b.slice(2)):a<b?-1:1);
 const rstart=document.getElementById("rstart");
-rstart.innerHTML=nosSorted.map(no=>`<option value="${no}">${no} ${esc(groups[no].map(b=>b.name).join(" · "))}</option>`).join("");
-if(groups[rstartV])rstart.value=rstartV;
+const fillStart=()=>{const selNos=new Set([...rsel].map(id=>byId[id].no));if(rstartV!=="AUTO"&&!ENTS[rstartV]&&!groups[rstartV])rstartV="AUTO";
+  const o=(v,t)=>`<option value="${v}"${v===rstartV?" selected":""}>${esc(t)}</option>`;const nm=n=>n+" "+groups[n].map(b=>b.name).join(" · ");
+  const a=nosSorted.filter(n=>selNos.has(n)),b2=nosSorted.filter(n=>!selNos.has(n));
+  rstart.innerHTML=o("AUTO","동선이 짧은 출입구 (자동)")+o("ENT-L","왼쪽 출입구")+o("ENT-R","오른쪽 출입구")+(a.length?`<optgroup label="선택한 부스">${a.map(n=>o(n,nm(n))).join("")}</optgroup>`:"")+(b2.length?`<optgroup label="다른 뜨개 부스">${b2.map(n=>o(n,nm(n))).join("")}</optgroup>`:"")};
 rstart.onchange=()=>{rstartV=rstart.value;saveR()};
+fillStart();
 const picks=document.getElementById("picks");
-const drawPicks=()=>{picks.innerHTML=[...B].sort((a,b)=>nosSorted.indexOf(a.no)-nosSorted.indexOf(b.no)).map(b=>`<label><input type="checkbox" value="${b.id}" ${rsel.has(b.id)?"checked":""}><span><b>${b.no}</b>${esc(b.name)}</span></label>`).join("");document.getElementById("rcnt").textContent=`${rsel.size}곳 선택`;if(typeof drawPre==="function")drawPre()};
-picks.onchange=e=>{const c=e.target;if(c.type!=="checkbox")return;c.checked?rsel.add(c.value):rsel.delete(c.value);document.getElementById("rcnt").textContent=`${rsel.size}곳 선택`;drawPre();saveR()};
-document.getElementById("rall").onclick=()=>{rsel=new Set(B.map(b=>b.id));actPre.clear();drawPicks();saveR()};
-document.getElementById("rnone").onclick=()=>{rsel=new Set();actPre.clear();drawPicks();saveR()};
-document.getElementById("rfav").onclick=()=>{rsel=new Set(favs);actPre.clear();drawPicks();saveR()};
-const PRE=["손염색실","실·원사","도구·부자재","단추","패키지·도안","인형·소품","찜한 부스"];
+const drawPicks=()=>{recalc();picks.innerHTML=[...B].sort((a,b)=>nosSorted.indexOf(a.no)-nosSorted.indexOf(b.no)).map(b=>`<label><input type="checkbox" value="${b.id}" ${rsel.has(b.id)?"checked":""}><span><b>${b.no}</b>${esc(b.name)}</span></label>`).join("");document.getElementById("rcnt").textContent=`${rsel.size}곳 선택`;drawPre();if(typeof fillStart==="function")fillStart()};
+picks.onchange=e=>{const c=e.target;if(c.type!=="checkbox")return;const id=c.value;if(c.checked){manDel.delete(id);if(!inPre(byId[id]))manAdd.add(id)}else{manAdd.delete(id);if(inPre(byId[id]))manDel.add(id)}recalc();document.getElementById("rcnt").textContent=`${rsel.size}곳 선택`;fillStart();saveR()};
+document.getElementById("rall").onclick=()=>{actPre=new Set(CATSALL);manAdd.clear();manDel.clear();drawPicks();saveR()};
+document.getElementById("rnone").onclick=()=>{actPre.clear();manAdd.clear();manDel.clear();drawPicks();saveR()};
+document.getElementById("rfav").onclick=()=>{actPre=new Set(["찜한 부스"]);manAdd.clear();manDel.clear();drawPicks();saveR()};
 document.getElementById("presets").insertAdjacentHTML("beforeend",PRE.map(c=>`<button type="button" data-pre="${c}">+ ${c}</button>`).join(""));
 const preIds=c=>B.filter(x=>c==="찜한 부스"?favs.includes(x.id):x.cat.includes(c)).map(x=>x.id);
-let actPre=new Set();try{const r=JSON.parse(localStorage.getItem("knitroute")||"null");if(r&&r.pre)actPre=new Set(r.pre)}catch(e){}
-const drawPre=()=>document.querySelectorAll("#presets [data-pre]").forEach(b=>{const ids=preIds(b.dataset.pre);const on=actPre.has(b.dataset.pre);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=(on?"✓ ":"+ ")+b.dataset.pre;b.disabled=!ids.length});
-document.getElementById("presets").onclick=e=>{const b=e.target.closest("[data-pre]");if(!b)return;const c=b.dataset.pre;const ids=preIds(c);if(actPre.has(c)){actPre.delete(c);const keep=new Set([...actPre].flatMap(preIds));ids.forEach(id=>{if(!keep.has(id))rsel.delete(id)})}else{actPre.add(c);ids.forEach(id=>rsel.add(id))}drawPicks();saveR()};
+function drawPre(){document.querySelectorAll("#presets [data-pre]").forEach(b=>{const c=b.dataset.pre;const on=actPre.has(c);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=(on?"✓ ":"+ ")+c;b.disabled=c==="찜한 부스"&&!favs.length&&!on})}
+document.getElementById("presets").onclick=e=>{const b=e.target.closest("[data-pre]");if(!b)return;const c=b.dataset.pre;const ids=preIds(c);if(actPre.has(c)){actPre.delete(c);ids.forEach(id=>manAdd.delete(id))}else{actPre.add(c);ids.forEach(id=>manDel.delete(id))}drawPicks();saveR()};
 const rres=document.getElementById("rres");
 const clearRoute=()=>{document.getElementById("rpath").innerHTML="";document.getElementById("rsteps").innerHTML="";rres.innerHTML='<p class="sum">동선 생성 후 방문 순서 표시</p>'};
 document.getElementById("rgo").onclick=()=>{
-  const start=rstart.value;const nos=[...new Set([...rsel].map(id=>byId[id].no))];
-  if(!nos.filter(n=>n!==start).length){rres.innerHTML='<p class="sum">방문 부스 1곳 이상 선택 필요</p>';return}
-  const {seq,len}=solve(start,nos);
-  let pts=[];for(let i=1;i<seq.length;i++){const l=legPts(acc(seq[i-1]),acc(seq[i]));pts.push(...(i>1?l.slice(1):l))}
-  const step=seq.map(no=>[no,acc(no)]);
+  const sv=rstart.value;const nos=[...new Set([...rsel].map(id=>byId[id].no))];
+  if(!nos.filter(n=>n!==sv).length){rres.innerHTML='<p class="sum">방문 부스 1곳 이상 선택 필요</p>';return}
+  let res;if(sv==="AUTO"){const a=solve("ENT-L",nos),b=solve("ENT-R",nos);res=a.len<=b.len?a:b}else res=solve(sv,nos);
+  const seq0=res.seq,start=seq0[0],isEnt=!!ENTS[start],seq=isEnt?seq0.slice(1):seq0;
+  let pts=[];for(let i=1;i<seq0.length;i++){const l=legPts(acc(seq0[i-1]),acc(seq0[i]));pts.push(...(i>1?l.slice(1):l))}
   const conn=seq.map(no=>{const[ax,ay]=acc(no);const[x,y]=pos(no);return`M${ax} ${ay}L${x} ${y}`}).join("");
-  document.getElementById("rpath").innerHTML=`<polyline class="rp" points="${pts.map(p=>p.join(",")).join(" ")}"/><path class="rp" style="stroke-width:2" d="${conn}"/>`;
+  document.getElementById("rpath").innerHTML=`<polyline class="rp" points="${pts.map(p=>p.join(",")).join(" ")}"/><path class="rp" style="stroke-width:2" d="${conn}"/>${isEnt?`<g class="rs"><rect x="${ENTS[start][0]-34}" y="${ENTS[start][1]-12}" width="68" height="24" rx="12" fill="var(--blue)"/><text x="${ENTS[start][0]}" y="${ENTS[start][1]+4.5}" text-anchor="middle" style="font-size:13px">현재</text></g>`:""}`;
   document.getElementById("rsteps").innerHTML=seq.map((no,i)=>{const r=CELL[no];const cx=r[1]+r[3]-1,cy=r[2]+1;return`<g class="rs"><circle cx="${cx}" cy="${cy}" r="8.5"/><text x="${cx}" y="${cy+3.8}" text-anchor="middle">${i+1}</text></g>`}).join("");
-  rres.innerHTML=`<p class="sum">방문 순서 · ${seq.length}곳</p><ol>${seq.map((no,i)=>`<li><i>${i+1}</i><button type="button" data-no="${no}"><b>${no}</b>${esc(groups[no].map(b=>b.name).join(" · "))}</button></li>`).join("")}</ol><div class="acts"><button type="button" id="rclear">동선 지우기</button></div>`;
+  const selNos=new Set(nos);rres.innerHTML=`<p class="sum">방문 순서 · ${seq.length}곳</p><ol>${isEnt?`<li><i style="font-size:12px">현재</i><span>${ENTS[start][2]}</span></li>`:""}${seq.map((no,i)=>`<li><i>${i+1}</i><button type="button" data-no="${no}"><b>${no}</b>${esc(groups[no].map(b=>b.name).join(" · "))}${selNos.has(no)?"":" (현재 위치)"}</button></li>`).join("")}</ol><div class="acts"><button type="button" id="rclear">동선 지우기</button></div>`;
   fit(HOME());const mb=document.getElementById("mapbox");window.scrollTo({top:mb.getBoundingClientRect().top+scrollY-(barH()+8),behavior:"smooth"});
 };
 rres.onclick=e=>{if(e.target.closest("#rclear")){clearRoute();return}const b=e.target.closest("[data-no]");if(b)openNo(b.dataset.no)};
 drawPicks();
 
+
+/* generic pan/zoom for secondary maps */
+const mkZoom=(sv,home,onView)=>{const v={x:0,y:0,w:W0,h:H0};
+  const rat=()=>{const r=sv.getBoundingClientRect();return r.width?r.height/r.width:H0/W0};
+  const set=()=>{v.w=Math.max(180,Math.min(W0*1.4,v.w));v.h=v.w*rat();v.x=Math.max(-W0*.2,Math.min(W0-v.w*.8,v.x));v.y=Math.max(-H0*.2,Math.min(H0-v.h*.8,v.y));sv.setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${v.h}`);onView&&onView(v)};
+  const fit=()=>{const[x,y,w,h]=home;const Rr=rat();v.w=h/w>Rr?h/Rr:w;v.h=v.w*Rr;v.x=x+w/2-v.w/2;v.y=y+h/2-v.h/2;set()};
+  const toS=(cx,cy)=>{const r=sv.getBoundingClientRect();const k=v.w/r.width;return[v.x+(cx-r.left)*k,v.y+(cy-r.top)*k,k]};
+  const zAt=(f,cx,cy)=>{const[sx,sy]=toS(cx,cy);v.x=sx-(sx-v.x)*f;v.y=sy-(sy-v.y)*f;v.w*=f;set()};
+  const mid=()=>{const r=sv.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+  sv.addEventListener("wheel",e=>{e.preventDefault();zAt(e.deltaY>0?1.15:.87,e.clientX,e.clientY)},{passive:false});
+  const pt=new Map();let mv=0,p0=null,dT=null;
+  sv.addEventListener("pointerdown",e=>{dT=e.target.closest&&e.target.closest("[data-no]");sv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);mv=0;if(pt.size===2){const[a,b]=[...pt.values()];p0=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+  sv.addEventListener("pointermove",e=>{if(!pt.has(e.pointerId))return;const q=pt.get(e.pointerId);const dx=e.clientX-q[0],dy=e.clientY-q[1];
+    if(pt.size===1){const k=toS(0,0)[2];v.x-=dx*k;v.y-=dy*k;mv+=Math.abs(dx)+Math.abs(dy);set()}
+    pt.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pt.size===2&&p0){const[a,b]=[...pt.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zAt(p0/d,(a[0]+b[0])/2,(a[1]+b[1])/2);p0=d;mv+=10}});
+  const up=e=>{pt.delete(e.pointerId);if(pt.size<2)p0=null};
+  sv.addEventListener("pointerup",e=>{const t=dT;up(e);if(t&&mv<8)sv.dispatchEvent(new CustomEvent("tapno",{detail:t.dataset.no}))});
+  sv.addEventListener("pointercancel",up);
+  return{fit,set,zin:()=>zAt(.7,...mid()),zout:()=>zAt(1.4,...mid()),v};
+};
 /* favorite route overlay */
 const fab=document.getElementById("fab"),favov=document.getElementById("favov"),fmap=document.getElementById("fmap"),fbody=document.getElementById("fbody");
-let fStart=null;
+const fLbl=v=>{const g=fmap.querySelector("#flbl");if(!g)return;const sw=fmap.getBoundingClientRect().width||1;const u=v.w/sw;const show=sw/v.w>0.65;g.style.display=show?"":"none";if(!show)return;g.setAttribute("font-size",11*u);g.setAttribute("stroke-width",3.2*u);g.querySelectorAll("text").forEach(t=>t.setAttribute("y",+t.dataset.y-3*u))};
+const fz=mkZoom(fmap,[150,10,1072,872],fLbl);
+document.getElementById("fzin").onclick=fz.zin;document.getElementById("fzout").onclick=fz.zout;document.getElementById("fzreset").onclick=fz.fit;
+fmap.addEventListener("tapno",e=>show(groups[e.detail],"부스 정보"));
 const updFab=()=>{const n=document.getElementById("fabn");n.hidden=!favs.length;n.textContent=favs.length};
 let fStartSel="AUTO";
 const drawFav=()=>{const nos=[...new Set(favs.map(id=>byId[id]&&byId[id].no).filter(Boolean))];
@@ -579,20 +613,21 @@ const drawFav=()=>{const nos=[...new Set(favs.map(id=>byId[id]&&byId[id].no).fil
   const seq=res.seq,start=seq[0],isEnt=!!ENTS[start];
   let pts=[];for(let i=1;i<seq.length;i++){const l=legPts(acc(seq[i-1]),acc(seq[i]));pts.push(...(i>1?l.slice(1):l))}
   const stops=isEnt?seq.slice(1):seq;
-  g+=stops.map(no=>{const r=CELL[no]||(CELL[no]=cellOf(no));return`<rect x="${r[1]-1}" y="${r[2]-1}" width="${r[3]+1}" height="${r[4]+1}" rx="2" fill="${nos.includes(no)?"#7b4fd6":"#e0218a"}"/>`}).join("");
+  g+=stops.map(no=>{const r=CELL[no]||(CELL[no]=cellOf(no));return`<rect data-no="${no}" style="cursor:pointer" x="${r[1]-1}" y="${r[2]-1}" width="${r[3]+1}" height="${r[4]+1}" rx="2" fill="${nos.includes(no)?"#7b4fd6":"#e0218a"}"/>`}).join("");
   if(pts.length)g+=`<polyline class="fp" points="${pts.map(p=>p.join(",")).join(" ")}"/>`+stops.map(no=>{const[ax,ay]=acc(no);const[x,y]=pos(no);return`<path class="fp" style="stroke-width:3" d="M${ax} ${ay}L${x} ${y}"/>`}).join("");
-  if(isEnt){const[ex,ey]=ENTS[start];g+=`<g class="fs"><rect x="${ex-34}" y="${ey-12}" width="68" height="24" rx="12" fill="#e0218a"/><text x="${ex}" y="${ey+4.5}" text-anchor="middle">출발</text></g>`}
+  if(isEnt){const[ex,ey]=ENTS[start];g+=`<g class="fs"><rect x="${ex-34}" y="${ey-12}" width="68" height="24" rx="12" fill="#e0218a"/><text x="${ex}" y="${ey+4.5}" text-anchor="middle">현재</text></g>`}
   g+=stops.map((no,i)=>{const r=CELL[no];const cx=r[1]+r[3]-1,cy=r[2]+1;return`<g class="fs"><circle cx="${cx}" cy="${cy}" r="10"/><text x="${cx}" y="${cy+4}" text-anchor="middle">${i+1}</text></g>`}).join("");
-  fmap.innerHTML=g;
+  g+=`<g id="flbl" class="lblg">${stops.map(no=>{const r=CELL[no];const bs=nos.includes(no)?groups[no].filter(b=>favs.includes(b.id)):groups[no];return`<text class="lbl" x="${r[1]+r[3]/2}" data-y="${r[2]}" y="${r[2]}" text-anchor="middle">${esc(bs.length>1?bs[0].name+" 외 "+(bs.length-1):bs[0].name)}</text>`}).join("")}</g>`;
+  fmap.innerHTML=g;fLbl(fz.v);
   const opt=(v,t)=>`<option value="${v}"${v===fStartSel?" selected":""}>${esc(t)}</option>`;
   const favNos=nosSorted.filter(n=>nos.includes(n)),others=nosSorted.filter(n=>!nos.includes(n));
-  const sel=`<label for="fstart">시작 위치</label><select id="fstart">${opt("AUTO","출입구 (가까운 쪽 자동)")}${opt("ENT-L","왼쪽 출입구")}${opt("ENT-R","오른쪽 출입구 · 서비스센터 쪽")}<optgroup label="찜한 부스">${favNos.map(n=>opt(n,n+" "+groups[n].map(b=>b.name).join(" · "))).join("")}</optgroup><optgroup label="다른 뜨개 부스">${others.map(n=>opt(n,n+" "+groups[n].map(b=>b.name).join(" · "))).join("")}</optgroup></select>`;
-  const head=isEnt?`<li><i>출발</i><span>${ENTS[start][2]}</span></li>`:"";
-  fbody.innerHTML=sel+`<ol class="fol">${head}${stops.map((no,i)=>`<li><i>${i+1}</i><button type="button" data-no="${no}"><b>${no}</b>${esc((nos.includes(no)?groups[no].filter(b=>favs.includes(b.id)):groups[no]).map(b=>b.name).join(" · "))}${nos.includes(no)?"":" (시작)"}</button></li>`).join("")}</ol>`};
-fbody.onchange=e=>{if(e.target.id==="fstart"){fStartSel=e.target.value;try{localStorage.setItem("knitfavstart",fStartSel)}catch(x){}drawFav()}};
-try{fStartSel=localStorage.getItem("knitfavstart")||"AUTO"}catch(x){}
+  const sel=`<label for="fstart">내 현재 위치</label><select id="fstart">${opt("AUTO","동선이 짧은 출입구 (자동)")}${opt("ENT-L","왼쪽 출입구")}${opt("ENT-R","오른쪽 출입구")}<optgroup label="찜한 부스">${favNos.map(n=>opt(n,n+" "+groups[n].map(b=>b.name).join(" · "))).join("")}</optgroup><optgroup label="다른 뜨개 부스">${others.map(n=>opt(n,n+" "+groups[n].map(b=>b.name).join(" · "))).join("")}</optgroup></select>`;
+  const head=isEnt?`<li><i>현재</i><span>${ENTS[start][2]}</span></li>`:"";
+  fbody.innerHTML=sel+`<ol class="fol">${head}${stops.map((no,i)=>`<li><i>${i+1}</i><button type="button" data-no="${no}"><b>${no}</b>${esc((nos.includes(no)?groups[no].filter(b=>favs.includes(b.id)):groups[no]).map(b=>b.name).join(" · "))}${nos.includes(no)?"":" (현재 위치)"}</button></li>`).join("")}</ol>`};
+fbody.onchange=e=>{if(e.target.id==="fstart"){fStartSel=e.target.value;drawFav()}};
+
 fbody.onclick=e=>{const b=e.target.closest("[data-no]");if(b)show(groups[b.dataset.no],"부스 정보")};
-fab.onclick=()=>{drawFav();favov.hidden=false;fab.hidden=true;document.body.style.overflow="hidden";document.getElementById("fclose").focus()};
+fab.onclick=()=>{favov.hidden=false;drawFav();fz.fit();fab.hidden=true;document.body.style.overflow="hidden";document.getElementById("fclose").focus()};
 const closeFav=()=>{favov.hidden=true;fab.hidden=false;document.body.style.overflow="";fab.focus()};
 document.getElementById("fclose").onclick=closeFav;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!favov.hidden&&!sheet.classList.contains("on"))closeFav()});
