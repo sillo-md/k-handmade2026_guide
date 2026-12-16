@@ -112,6 +112,7 @@ header p{margin:4px 0 0;font-size:15px;opacity:.92}
 .mk{cursor:pointer}
 .mk rect{fill:var(--red);stroke:var(--bg);stroke-width:1.5}
 .mk text{font:700 9.5px "Noto Sans KR",sans-serif;fill:#fff;pointer-events:none}
+.lbl{font-family:"Noto Sans KR",sans-serif;font-weight:700;fill:var(--ink);stroke:var(--bg);paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 .mk.dim{opacity:.18;pointer-events:none}
 .mk.fav rect{fill:#7b4fd6}
 .mk.hit rect{stroke:var(--ink);stroke-width:3}
@@ -134,8 +135,20 @@ header p{margin:4px 0 0;font-size:15px;opacity:.92}
 .lhead{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
 .lhead span{color:var(--mute);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;margin-top:6px}
-.bc{display:grid;grid-template-columns:64px 1fr;gap:12px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;align-items:start}
+.bc{position:relative;border:1px solid var(--line);background:var(--card);border-radius:14px}
 .bc:hover{border-color:var(--red)}
+.bcm{display:grid;grid-template-columns:56px 1fr;gap:10px;text-align:left;width:100%;border:0;background:none;padding:12px 52px 12px 12px;align-items:start;border-radius:14px}
+.fvs{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px;line-height:1;color:var(--mute)}
+.fvs.on{background:#7b4fd6;border-color:#7b4fd6;color:#fff}
+.lbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
+.lbar .warn{margin:0}
+.allfav{flex:none;height:34px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:13px;font-weight:700}
+.allfav.on{background:#7b4fd6;border-color:#7b4fd6;color:#fff}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
+.presets span{font-size:13px;color:var(--mute);margin-right:2px}
+.presets button.on{background:var(--ink);color:var(--bg);border-style:solid;border-color:var(--ink)}
+.presets button:disabled{opacity:.4}
+.presets button{height:34px;border-radius:99px;border:1px dashed var(--line);background:var(--bg);padding:0 11px;font-size:13px}
 .no{font-weight:900;font-size:16px;color:var(--red);line-height:1.1}
 .bc h3{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:16px}
 .bc p{margin:3px 0 0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -145,12 +158,13 @@ header p{margin:4px 0 0;font-size:15px;opacity:.92}
 .warn{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
 .bd .warn{margin:0 0 6px}
 .empty{color:var(--mute);padding:20px 0}
-footer{color:var(--mute);font-size:14px;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:24px}
+footer{color:var(--mute);font-size:14px;padding:26px 0 110px;border-top:1px solid var(--line);margin-top:24px}
 footer p{margin:0 0 6px}
 </style>
 <section class="list panel" id="p-list" role="tabpanel"><div class="wrap">
   <div class="lhead"><h2 id="ltitle">뜨개 부스 전체</h2><span id="count"></span></div>
   <p class="warn">각 부스 인스타 공지 요약이라 실제와 다를 수 있음 · 방문 전 부스 카드의 출처 확인</p>
+  <div class="lbar"><span class="warn" id="favcnt"></span><button type="button" class="allfav" id="allfav">☆ 목록 전체 찜</button></div>
   <div class="grid" id="grid"></div>
 </div></section>
 <style>
@@ -187,6 +201,7 @@ footer p{margin:0 0 6px}
       <label class="lb" for="rstart">시작 부스</label>
       <select id="rstart"></select>
       <div class="rtools"><b id="rcnt"></b><button class="sm" type="button" id="rall">전체 선택</button><button class="sm" type="button" id="rnone">전체 해제</button><button class="sm" type="button" id="rfav">찜한 부스만</button></div>
+      <div class="presets" id="presets"><span>카테고리 추가</span></div>
       <div class="picks" id="picks"></div>
       <button class="go2" type="button" id="rgo">최소 동선 만들기</button>
     </div>
@@ -247,6 +262,37 @@ footer p{margin:0 0 6px}
 .fv{flex:none;height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700}
 .fv.favon,.acts .favon{background:#7b4fd6;color:#fff;border-color:#7b4fd6}
 </style>
+<style>
+.fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:14;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0}
+.fab b{font-size:12px;font-weight:700;color:#7b4fd6;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.fab i{position:relative;width:58px;height:58px;border-radius:50%;background:#7b4fd6;display:grid;place-items:center;box-shadow:0 6px 18px rgba(60,30,120,.35)}
+.fab em{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:99px;background:var(--red);color:#fff;font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}
+.fav-ov{position:fixed;inset:0;z-index:15;background:var(--bg);overflow:auto;padding:16px 16px 100px}
+.fav-ov[hidden]{display:none}
+.fav-ov .in{max-width:560px;margin:0 auto}
+.fav-ov h2{font-size:17px;margin:4px 0 10px}
+.fmap{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.fmap svg{display:block;width:100%;height:auto}
+.fp{fill:none;stroke:#e0218a;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.fs circle{fill:#e0218a;stroke:#fff;stroke-width:2}.fs text{font:700 11px "Noto Sans KR",sans-serif;fill:#fff}
+.fav-ov label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+.fav-ov select{width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px;padding:0 10px}
+.fol{list-style:none;margin:14px 0 0;padding:0}
+.fol li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.fol i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#e0218a;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.fol button{border:0;background:none;text-align:left;padding:0;font-size:15px}
+.fol b{color:var(--red);margin-right:6px}
+.fempty{color:var(--mute);font-size:15px;padding:20px 0}
+.fclose{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:16;width:58px;height:58px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.fav-ov[hidden]+.fclose{display:none}
+</style>
+<button class="fab" type="button" id="fab" aria-label="찜한 부스 동선 보기"><b>찜 동선</b><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2 0 3.3 1 4.4 2.5C12.1 6 13.4 5 15.4 5 19 5 21.1 8.6 19.6 11.9 17.5 16.4 12 21 12 21z"/></svg><em id="fabn" hidden>0</em></i></button>
+<div class="fav-ov" id="favov" role="dialog" aria-modal="true" aria-label="찜한 부스 동선" hidden><div class="in">
+  <h2>찜한 부스 동선</h2>
+  <div class="fmap"><svg id="fmap" viewBox="150 10 1072 872" role="img" aria-label="찜한 부스 동선 지도"></svg></div>
+  <div id="fbody"></div>
+</div></div>
+<button class="fclose" type="button" id="fclose" aria-label="닫기">✕</button>
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="sheet" aria-modal="true" role="dialog" aria-label="부스 정보">
   <div class="shead"><b id="shTitle">부스 정보</b><button id="shClose" aria-label="닫기">✕</button></div>
@@ -385,8 +431,14 @@ base+='<rect x="320" y="852" width="128" height="16" fill="#c8202f"/><text x="38
 base+='<rect x="850" y="852" width="128" height="16" fill="#c8202f"/><text x="914" y="864" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">출입구</text>';
 base+='<text x="644" y="864" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">서비스센터</text>';
 let mk='';Object.entries(groups).forEach(([no,bs])=>{const r=CELL[no]||(CELL[no]=cellOf(no));const[x,y]=pos(no);mk+=`<g class="mk" data-no="${no}" tabindex="0" role="button" aria-label="${esc(no+' '+bs.map(b=>b.name).join(', '))}"><rect x="${r[1]-1}" y="${r[2]-1}" width="${r[3]+1}" height="${r[4]+1}" rx="2"/><text x="${x}" y="${y+3.5}" text-anchor="middle">${no.slice(2)}${bs.length>1?"+":""}</text></g>`});
-svg.innerHTML='<g color="currentColor">'+base+'</g><g id="rpath"></g><g id="mks">'+mk+'</g><g id="rsteps"></g><circle id="pl" class="pulse" r="0" cx="-99" cy="-99"/>';
+svg.innerHTML='<g color="currentColor">'+base+'</g><g id="rpath"></g><g id="mks">'+mk+'</g><g id="lbls"></g><g id="rsteps"></g><circle id="pl" class="pulse" r="0" cx="-99" cy="-99"/>';
 const mks=[...svg.querySelectorAll(".mk")];
+const lblG=svg.querySelector("#lbls");
+lblG.innerHTML=Object.entries(groups).map(([no,bs])=>`<text class="lbl" data-no="${no}" text-anchor="middle">${esc(bs.length>1?bs[0].name+" 외 "+(bs.length-1):bs[0].name)}</text>`).join("");
+const lbls=[...lblG.querySelectorAll(".lbl")];
+const drawLbls=()=>{const sw=svg.getBoundingClientRect().width||1;const u=vb.w/sw;const show=sw/vb.w>0.65;lblG.style.display=show?"":"none";if(!show)return;
+  const fs=11*u;lblG.setAttribute("font-size",fs);lblG.setAttribute("stroke-width",3.2*u);
+  lbls.forEach(t=>{const r=CELL[t.dataset.no]||(CELL[t.dataset.no]=cellOf(t.dataset.no));t.setAttribute("x",r[1]+r[3]/2);t.setAttribute("y",r[2]-3*u);const m=svg.querySelector(`.mk[data-no="${t.dataset.no}"]`);t.style.display=m&&m.classList.contains("dim")?"none":""})};
 
 /* pan & zoom */
 const W0=1252,H0=888;let vb={x:0,y:0,w:W0,h:H0};
@@ -394,7 +446,7 @@ const box=document.getElementById("mapbox");
 const ratio=()=>{const r=svg.getBoundingClientRect();return r.width?r.height/r.width:H0/W0};
 const HOME=()=>innerWidth<1000?[150,10,1072,872]:[0,0,W0,H0];
 const fit=([x,y,w,h])=>{const Rr=ratio();if(h/w>Rr){vb.w=h/Rr}else{vb.w=w}vb.h=vb.w*Rr;vb.x=x+w/2-vb.w/2;vb.y=y+h/2-vb.h/2;setVB()};
-const setVB=()=>{const minW=180;vb.w=Math.max(minW,Math.min(W0*1.4,vb.w));vb.h=vb.w*ratio();vb.x=Math.max(-W0*.2,Math.min(W0-vb.w*.8,vb.x));vb.y=Math.max(-H0*.2,Math.min(H0-vb.h*.8,vb.y));svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)};
+const setVB=()=>{const minW=180;vb.w=Math.max(minW,Math.min(W0*1.4,vb.w));vb.h=vb.w*ratio();vb.x=Math.max(-W0*.2,Math.min(W0-vb.w*.8,vb.x));vb.y=Math.max(-H0*.2,Math.min(H0-vb.h*.8,vb.y));svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);if(typeof drawLbls==="function")drawLbls()};
 const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect();const s=Math.max(vb.w/r.width,vb.h/r.height);const ox=(r.width*s-vb.w)/2,oy=(r.height*s-vb.h)/2;return[vb.x-ox+(cx-r.left)*s,vb.y-oy+(cy-r.top)*s,s]};
 const zoomAt=(f,cx,cy)=>{const[sx,sy]=toSvg(cx,cy);vb.x=sx-(sx-vb.x)*f;vb.y=sy-(sy-vb.y)*f;vb.w*=f;setVB()};
 const center=()=>{const r=svg.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
@@ -420,12 +472,17 @@ const match=b=>{if(cat==="찜한 부스"&&!favs.includes(b.id))return false;if(c
 const chips=document.getElementById("chips");
 chips.innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
 chips.onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;chips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};
-const card=b=>`<button class="bc" type="button" data-id="${b.id}"><span class="no">${b.no}</span><span><h3>${esc(b.name)}${favs.includes(b.id)?" ★":""}</h3><p>${esc(b.ev[0]||b.intro)}</p><span class="tagrow">${b.cat.map(c=>`<span class="tag">${c}</span>`).join("")}${b.ev.length?'<span class="tag hot">페어 혜택</span>':""}</span></span></button>`;
+const card=b=>{const on=favs.includes(b.id);return`<div class="bc"><button class="bcm" type="button" data-id="${b.id}"><span class="no">${b.no}</span><span><h3>${esc(b.name)}</h3><p>${esc(b.ev[0]||b.intro)}</p><span class="tagrow">${b.cat.map(c=>`<span class="tag">${c}</span>`).join("")}${b.ev.length?'<span class="tag hot">페어 혜택</span>':""}</span></span></button><button type="button" class="fvs${on?" on":""}" data-lfav="${b.id}" aria-pressed="${on}" aria-label="${esc(b.name)} 찜${on?" 해제":"하기"}">${on?"★":"☆"}</button></div>`};
 const grid=document.getElementById("grid");
 const render=()=>{const list=B.filter(match);grid.innerHTML=list.length?list.map(card).join(""):'<p class="empty">조건에 맞는 부스 없음</p>';document.getElementById("count").textContent=`${list.length}곳 / 전체 ${B.length}곳`;
+  const nf=list.filter(b=>favs.includes(b.id)).length,allOn=list.length>0&&nf===list.length,af=document.getElementById("allfav");
+  af.hidden=!list.length;af.classList.toggle("on",allOn);af.textContent=allOn?"★ 목록 찜 해제":`☆ 목록 전체 찜${nf?` (${list.length-nf}곳 추가)`:""}`;
+  document.getElementById("favcnt").textContent=`찜 ${favs.length}곳`;
   const base=cat==="전체"?"뜨개 부스 전체":cat==="찜한 부스"?"찜한 부스":`${cat} 부스`;document.getElementById("ltitle").textContent=qv?`${cat==="전체"?"":base+" · "}'${q.value.trim()}' 검색 결과`:base;
-  mks.forEach(m=>{const bs=groups[m.dataset.no];m.classList.toggle("dim",!bs.some(match));m.classList.toggle("fav",bs.some(b=>favs.includes(b.id)))})};
-grid.onclick=e=>{const b=e.target.closest(".bc");if(b)openId(b.dataset.id,true)};
+  mks.forEach(m=>{const bs=groups[m.dataset.no];m.classList.toggle("dim",!bs.some(match));m.classList.toggle("fav",bs.some(b=>favs.includes(b.id)))});drawLbls()};
+const setFav=(ids,on)=>{const st=new Set(favs);ids.forEach(id=>on?st.add(id):st.delete(id));favs=B.map(b=>b.id).filter(id=>st.has(id));saveFav();render();if(typeof drawPre==="function")drawPre();if(typeof updFab==="function"){updFab();if(!favov.hidden)drawFav()}};
+grid.onclick=e=>{const f=e.target.closest("[data-lfav]");if(f){const id=f.dataset.lfav;setFav([id],!favs.includes(id));const nb=grid.querySelector(`[data-lfav="${id}"]`);if(nb)nb.focus();return}const b=e.target.closest(".bcm");if(b)openId(b.dataset.id,true)};
+document.getElementById("allfav").onclick=()=>{const list=B.filter(match);const allOn=list.every(b=>favs.includes(b.id));setFav(list.map(b=>b.id),!allOn)};
 
 /* search suggestions */
 const q=document.getElementById("q"),sug=document.getElementById("sug");let si=-1;
@@ -454,7 +511,7 @@ const openId=(id,fly)=>{const b=byId[id];if(!b)return;show([b],"부스 정보");
 document.getElementById("shClose").onclick=close;scrim.onclick=close;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))close()});
 sbody.onclick=e=>{const m=e.target.closest("[data-map]");if(m){close();focusNo(m.dataset.map);const mb=document.getElementById("mapbox");window.scrollTo({top:mb.getBoundingClientRect().top+scrollY-(barH()+8),behavior:"smooth"});return}
-  const f=e.target.closest("[data-fav]");if(f){const id=f.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];saveFav();f.classList.toggle("favon",favs.includes(id));f.setAttribute("aria-pressed",favs.includes(id));f.textContent=favs.includes(id)?"★ 찜함":"☆ 찜하기";render()}};
+  const f=e.target.closest("[data-fav]");if(f){const id=f.dataset.fav;setFav([id],!favs.includes(id));f.classList.toggle("favon",favs.includes(id));f.setAttribute("aria-pressed",favs.includes(id));f.textContent=favs.includes(id)?"★ 찜함":"☆ 찜하기"}};
 const fromHash=()=>{const h=location.hash.slice(1);if(byId[h])openId(h,true)};
 window.addEventListener("hashchange",fromHash);
 
@@ -473,18 +530,24 @@ const solve=(start,nos)=>{const P=[start,...nos.filter(n=>n!==start)];const A=P.
   return{seq:ord.map(i=>P[i]),len:len(ord)}};
 let rsel=new Set(B.map(b=>b.id));try{const r=JSON.parse(localStorage.getItem("knitroute")||"null");if(r&&r.sel)rsel=new Set(r.sel.filter(id=>byId[id]))}catch(e){}
 let rstartV=(()=>{try{return (JSON.parse(localStorage.getItem("knitroute")||"{}").start)||"A-02"}catch(e){return"A-02"}})();
-const saveR=()=>{try{localStorage.setItem("knitroute",JSON.stringify({sel:[...rsel],start:rstartV}))}catch(e){}};
+const saveR=()=>{try{localStorage.setItem("knitroute",JSON.stringify({sel:[...rsel],start:rstartV,pre:typeof actPre==="undefined"?[]:[...actPre]}))}catch(e){}};
 const nosSorted=Object.keys(groups).sort((a,b)=>a[0]===b[0]?(+a.slice(2))-(+b.slice(2)):a<b?-1:1);
 const rstart=document.getElementById("rstart");
 rstart.innerHTML=nosSorted.map(no=>`<option value="${no}">${no} ${esc(groups[no].map(b=>b.name).join(" · "))}</option>`).join("");
 if(groups[rstartV])rstart.value=rstartV;
 rstart.onchange=()=>{rstartV=rstart.value;saveR()};
 const picks=document.getElementById("picks");
-const drawPicks=()=>{picks.innerHTML=[...B].sort((a,b)=>nosSorted.indexOf(a.no)-nosSorted.indexOf(b.no)).map(b=>`<label><input type="checkbox" value="${b.id}" ${rsel.has(b.id)?"checked":""}><span><b>${b.no}</b>${esc(b.name)}</span></label>`).join("");document.getElementById("rcnt").textContent=`${rsel.size}곳 선택`};
-picks.onchange=e=>{const c=e.target;if(c.type!=="checkbox")return;c.checked?rsel.add(c.value):rsel.delete(c.value);document.getElementById("rcnt").textContent=`${rsel.size}곳 선택`;saveR()};
-document.getElementById("rall").onclick=()=>{rsel=new Set(B.map(b=>b.id));drawPicks();saveR()};
-document.getElementById("rnone").onclick=()=>{rsel=new Set();drawPicks();saveR()};
-document.getElementById("rfav").onclick=()=>{rsel=new Set(favs);drawPicks();saveR()};
+const drawPicks=()=>{picks.innerHTML=[...B].sort((a,b)=>nosSorted.indexOf(a.no)-nosSorted.indexOf(b.no)).map(b=>`<label><input type="checkbox" value="${b.id}" ${rsel.has(b.id)?"checked":""}><span><b>${b.no}</b>${esc(b.name)}</span></label>`).join("");document.getElementById("rcnt").textContent=`${rsel.size}곳 선택`;if(typeof drawPre==="function")drawPre()};
+picks.onchange=e=>{const c=e.target;if(c.type!=="checkbox")return;c.checked?rsel.add(c.value):rsel.delete(c.value);document.getElementById("rcnt").textContent=`${rsel.size}곳 선택`;drawPre();saveR()};
+document.getElementById("rall").onclick=()=>{rsel=new Set(B.map(b=>b.id));actPre.clear();drawPicks();saveR()};
+document.getElementById("rnone").onclick=()=>{rsel=new Set();actPre.clear();drawPicks();saveR()};
+document.getElementById("rfav").onclick=()=>{rsel=new Set(favs);actPre.clear();drawPicks();saveR()};
+const PRE=["손염색실","실·원사","도구·부자재","단추","패키지·도안","인형·소품","찜한 부스"];
+document.getElementById("presets").insertAdjacentHTML("beforeend",PRE.map(c=>`<button type="button" data-pre="${c}">+ ${c}</button>`).join(""));
+const preIds=c=>B.filter(x=>c==="찜한 부스"?favs.includes(x.id):x.cat.includes(c)).map(x=>x.id);
+let actPre=new Set();try{const r=JSON.parse(localStorage.getItem("knitroute")||"null");if(r&&r.pre)actPre=new Set(r.pre)}catch(e){}
+const drawPre=()=>document.querySelectorAll("#presets [data-pre]").forEach(b=>{const ids=preIds(b.dataset.pre);const on=actPre.has(b.dataset.pre);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=(on?"✓ ":"+ ")+b.dataset.pre;b.disabled=!ids.length});
+document.getElementById("presets").onclick=e=>{const b=e.target.closest("[data-pre]");if(!b)return;const c=b.dataset.pre;const ids=preIds(c);if(actPre.has(c)){actPre.delete(c);const keep=new Set([...actPre].flatMap(preIds));ids.forEach(id=>{if(!keep.has(id))rsel.delete(id)})}else{actPre.add(c);ids.forEach(id=>rsel.add(id))}drawPicks();saveR()};
 const rres=document.getElementById("rres");
 const clearRoute=()=>{document.getElementById("rpath").innerHTML="";document.getElementById("rsteps").innerHTML="";rres.innerHTML='<p class="sum">동선 생성 후 방문 순서 표시</p>'};
 document.getElementById("rgo").onclick=()=>{
@@ -501,6 +564,29 @@ document.getElementById("rgo").onclick=()=>{
 };
 rres.onclick=e=>{if(e.target.closest("#rclear")){clearRoute();return}const b=e.target.closest("[data-no]");if(b)openNo(b.dataset.no)};
 drawPicks();
+
+/* favorite route overlay */
+const fab=document.getElementById("fab"),favov=document.getElementById("favov"),fmap=document.getElementById("fmap"),fbody=document.getElementById("fbody");
+let fStart=null;
+const updFab=()=>{const n=document.getElementById("fabn");n.hidden=!favs.length;n.textContent=favs.length};
+const ENT=[[384,850],[914,850]];
+const drawFav=()=>{const nos=[...new Set(favs.map(id=>byId[id]&&byId[id].no).filter(Boolean))];
+  let g='<g color="currentColor">'+base+'</g>';
+  if(!nos.length){fmap.innerHTML=g;fbody.innerHTML='<p class="fempty">찜한 부스 없음 · 부스 목록이나 카드에서 ☆를 눌러 찜하면 여기서 동선을 바로 볼 수 있어요</p>';return}
+  if(!fStart||!nos.includes(fStart)){fStart=nos.reduce((a,b)=>Math.min(...ENT.map(e=>dist(acc(b),e)))<Math.min(...ENT.map(e=>dist(acc(a),e)))?b:a)}
+  const {seq}=solve(fStart,nos);let pts=[];for(let i=1;i<seq.length;i++){const l=legPts(acc(seq[i-1]),acc(seq[i]));pts.push(...(i>1?l.slice(1):l))}
+  g+=seq.map(no=>{const r=CELL[no]||(CELL[no]=cellOf(no));return`<rect x="${r[1]-1}" y="${r[2]-1}" width="${r[3]+1}" height="${r[4]+1}" rx="2" fill="#7b4fd6"/>`}).join("");
+  if(pts.length)g+=`<polyline class="fp" points="${pts.map(p=>p.join(",")).join(" ")}"/>`+seq.map(no=>{const[ax,ay]=acc(no);const[x,y]=pos(no);return`<path class="fp" style="stroke-width:3" d="M${ax} ${ay}L${x} ${y}"/>`}).join("");
+  g+=seq.map((no,i)=>{const r=CELL[no];const cx=r[1]+r[3]-1,cy=r[2]+1;return`<g class="fs"><circle cx="${cx}" cy="${cy}" r="10"/><text x="${cx}" y="${cy+4}" text-anchor="middle">${i+1}</text></g>`}).join("");
+  fmap.innerHTML=g;
+  fbody.innerHTML=`<label for="fstart">시작 부스</label><select id="fstart">${nos.slice().sort((a,b)=>nosSorted.indexOf(a)-nosSorted.indexOf(b)).map(no=>`<option value="${no}"${no===fStart?" selected":""}>${no} ${esc(groups[no].map(b=>b.name).join(" · "))}</option>`).join("")}</select><ol class="fol">${seq.map((no,i)=>`<li><i>${i+1}</i><button type="button" data-no="${no}"><b>${no}</b>${esc(groups[no].filter(b=>favs.includes(b.id)).map(b=>b.name).join(" · "))}</button></li>`).join("")}</ol>`};
+fbody.onchange=e=>{if(e.target.id==="fstart"){fStart=e.target.value;drawFav()}};
+fbody.onclick=e=>{const b=e.target.closest("[data-no]");if(b)show(groups[b.dataset.no],"부스 정보")};
+fab.onclick=()=>{drawFav();favov.hidden=false;fab.hidden=true;document.body.style.overflow="hidden";document.getElementById("fclose").focus()};
+const closeFav=()=>{favov.hidden=true;fab.hidden=false;document.body.style.overflow="";fab.focus()};
+document.getElementById("fclose").onclick=closeFav;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!favov.hidden&&!sheet.classList.contains("on"))closeFav()});
+updFab();
 
 /* tabs */
 const tabBtns=[...document.querySelectorAll('.tabs button')];
