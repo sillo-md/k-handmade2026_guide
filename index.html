@@ -97,7 +97,7 @@ header p{margin:4px 0 0;font-size:15px;opacity:.92}
 <div class="mapcol">
 <style>
 .mapsec{padding:14px 0 6px}
-.mapbox{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);height:clamp(380px,100vw,620px);max-height:72vh;touch-action:none}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);height:clamp(380px,100vw,620px);max-height:72vh;touch-action:pan-y}
 #map{width:100%;height:100%;display:block;cursor:grab;user-select:none}
 #map.drag{cursor:grabbing}
 .zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
@@ -123,7 +123,7 @@ header p{margin:4px 0 0;font-size:15px;opacity:.92}
   <div class="mapbox" id="mapbox">
     <svg id="map" viewBox="0 0 1252 888" role="img" aria-label="코엑스 B홀 배치도와 뜨개 부스 위치"></svg>
     <div class="zoom"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zreset" aria-label="전체 보기" style="font-size:14px">전체</button></div>
-    <div class="hint" id="hint">두 손가락 확대 · 빨간 칸 선택</div>
+    <div class="hint" id="hint">두 손가락으로 확대·이동 · 빨간 칸 선택</div>
   </div>
   <div class="legend"><span><i style="background:var(--red)"></i>뜨개 부스</span><span><i style="background:#7b4fd6"></i>찜한 부스</span><span><i style="background:var(--cell)"></i>다른 부스</span><span><i style="background:#8fbf8a"></i>K-핸드 특별 주제관</span><span><i style="background:#f3a74f"></i>체험 클래스</span><span><i style="background:#83cfeb"></i>특별 기획전 「Welcome to 핸국」</span></div>
 </div></section>
@@ -272,7 +272,7 @@ footer p{margin:0 0 6px}
 .fav-ov[hidden]{display:none}
 .fav-ov .in{max-width:560px;margin:0 auto}
 .fav-ov h2{font-size:17px;margin:4px 0 10px}
-.fmap{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;aspect-ratio:1072/872;max-height:62vh;touch-action:none}
+.fmap{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;aspect-ratio:1072/872;max-height:62vh;touch-action:pan-y}
 .fmap svg{display:block;width:100%;height:100%;cursor:grab}
 .fmap .zoom{top:auto;bottom:8px;right:8px;grid-auto-flow:column}
 .fmap .zoom button{width:40px;height:40px;font-size:20px}
@@ -462,7 +462,8 @@ svg.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.deltaY>0?1.15:.87,e
 const pts=new Map();let moved=0,pinch0=null;
 svg.addEventListener("pointerdown",e=>{document.getElementById("hint").style.display="none";svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(pts.size===2){const[a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1])}svg.classList.add("drag")});
 svg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];
-  if(pts.size===1){const s=toSvg(0,0)[2];vb.x-=dx*s;vb.y-=dy*s;moved+=Math.abs(dx)+Math.abs(dy);setVB()}
+  const T=e.pointerType==="touch";if(pts.size===1){const s=toSvg(0,0)[2];vb.x-=dx*s;if(!T)vb.y-=dy*s;moved+=Math.abs(dx)+(T?0:Math.abs(dy));setVB()}
+  if(pts.size===2){const s=toSvg(0,0)[2];vb.x-=dx/2*s;vb.y-=dy/2*s;setVB()}
   pts.set(e.pointerId,[e.clientX,e.clientY]);
   if(pts.size===2&&pinch0){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(pinch0/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch0=d;moved+=10}});
 const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=null;if(!pts.size)svg.classList.remove("drag")};
@@ -509,11 +510,11 @@ const detail=b=>`<div class="bd" data-id="${b.id}"><div class="no">${b.no}</div>
  ${b.ev.length?`<h4>이번 페어 이벤트·할인</h4>${li(b.ev)}`:""}${b.pr.length?`<h4>소개 상품</h4>${li(b.pr)}`:""}${b.note?`<p class="note">${esc(b.note)}</p>`:""}${(SRC[b.id]||[]).length?"<h4>출처</h4><p class=\"warn\">인스타 공지 요약이라 실제와 다를 수 있음 · 방문 전 출처 확인</p>":""}<ul>${(SRC[b.id]||[]).map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
  <div class="acts">${b.ig?`<a class="pri" href="https://www.instagram.com/${encodeURIComponent(b.ig)}/" target="_blank" rel="noopener">인스타그램</a>`:""}${b.links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}<button type="button" data-map="${b.no}">지도에서 보기</button></div></div>`;
 let lastFocus=null;
-const show=(bs,title)=>{lastFocus=document.activeElement;document.getElementById("shTitle").textContent=title;sbody.innerHTML=bs.map(detail).join("");sbody.scrollTop=0;sheet.classList.add("on");scrim.classList.add("on");document.getElementById("shClose").focus()};
+const show=(bs,title)=>{window.__shOpen=Date.now();lastFocus=document.activeElement;document.getElementById("shTitle").textContent=title;sbody.innerHTML=bs.map(detail).join("");sbody.scrollTop=0;sheet.classList.add("on");scrim.classList.add("on");document.getElementById("shClose").focus()};
 const close=()=>{sheet.classList.remove("on");scrim.classList.remove("on");if(location.hash)history.replaceState(null,"",location.pathname+location.search);lastFocus&&lastFocus.focus&&lastFocus.focus()};
-const openNo=no=>{const bs=groups[no];show(bs,bs.length>1?`${no} 부스 (${bs.length}곳)`:"부스 정보");focusNo(no);try{history.replaceState(null,"","#"+bs[0].id)}catch(e){}};
-const openId=(id,fly)=>{const b=byId[id];if(!b)return;show([b],"부스 정보");if(fly)focusNo(b.no);try{history.replaceState(null,"","#"+id)}catch(e){}};
-document.getElementById("shClose").onclick=close;scrim.onclick=close;
+const openNo=no=>{window.__shOpen=Date.now();const bs=groups[no];show(bs,bs.length>1?`${no} 부스 (${bs.length}곳)`:"부스 정보");focusNo(no);try{history.replaceState(null,"","#"+bs[0].id)}catch(e){}};
+const openId=(id,fly)=>{window.__shOpen=Date.now();const b=byId[id];if(!b)return;show([b],"부스 정보");if(fly)focusNo(b.no);try{history.replaceState(null,"","#"+id)}catch(e){}};
+document.getElementById("shClose").onclick=close;scrim.onclick=()=>{if(Date.now()-(window.__shOpen||0)>450)close()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))close()});
 sbody.onclick=e=>{const m=e.target.closest("[data-map]");if(m){close();focusNo(m.dataset.map);const mb=document.getElementById("mapbox");window.scrollTo({top:mb.getBoundingClientRect().top+scrollY-(barH()+8),behavior:"smooth"});return}
   const f=e.target.closest("[data-fav]");if(f){const id=f.dataset.fav;setFav([id],!favs.includes(id));f.classList.toggle("favon",favs.includes(id));f.setAttribute("aria-pressed",favs.includes(id));f.textContent=favs.includes(id)?"★ 찜함":"☆ 찜하기"}};
@@ -589,7 +590,8 @@ const mkZoom=(sv,home,onView)=>{const v={x:0,y:0,w:W0,h:H0};
   const pt=new Map();let mv=0,p0=null,dT=null;
   sv.addEventListener("pointerdown",e=>{dT=e.target.closest&&e.target.closest("[data-no]");sv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);mv=0;if(pt.size===2){const[a,b]=[...pt.values()];p0=Math.hypot(a[0]-b[0],a[1]-b[1])}});
   sv.addEventListener("pointermove",e=>{if(!pt.has(e.pointerId))return;const q=pt.get(e.pointerId);const dx=e.clientX-q[0],dy=e.clientY-q[1];
-    if(pt.size===1){const k=toS(0,0)[2];v.x-=dx*k;v.y-=dy*k;mv+=Math.abs(dx)+Math.abs(dy);set()}
+    const T=e.pointerType==="touch";if(pt.size===1){const k=toS(0,0)[2];v.x-=dx*k;if(!T)v.y-=dy*k;mv+=Math.abs(dx)+(T?0:Math.abs(dy));set()}
+    if(pt.size===2){const k=toS(0,0)[2];v.x-=dx/2*k;v.y-=dy/2*k;set()}
     pt.set(e.pointerId,[e.clientX,e.clientY]);
     if(pt.size===2&&p0){const[a,b]=[...pt.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zAt(p0/d,(a[0]+b[0])/2,(a[1]+b[1])/2);p0=d;mv+=10}});
   const up=e=>{pt.delete(e.pointerId);if(pt.size<2)p0=null};
@@ -645,6 +647,9 @@ let touched=false;["pointerdown","wheel"].forEach(t=>svg.addEventListener(t,()=>
 const rob=new ResizeObserver(()=>{setBar();touched?setVB():fit(HOME())});rob.observe(barEl);rob.observe(svg);
 render();fit(HOME());fromHash();
 }
+
+/* one finger scrolls the page; two fingers move/zoom the map */
+["map","fmap"].forEach(id=>{const el=document.getElementById(id);if(!el)return;const f=e=>{if(e.touches.length>1)e.preventDefault()};el.addEventListener("touchstart",f,{passive:false});el.addEventListener("touchmove",f,{passive:false})});
 </script>
 </body>
 </html>
