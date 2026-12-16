@@ -142,12 +142,15 @@ header p{margin:4px 0 0;font-size:15px;opacity:.92}
 .tagrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .tag{font-size:12px;border-radius:99px;padding:1px 8px;background:var(--bg);border:1px solid var(--line)}
 .tag.hot{background:var(--red);color:#fff;border-color:var(--red)}
+.warn{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
+.bd .warn{margin:0 0 6px}
 .empty{color:var(--mute);padding:20px 0}
 footer{color:var(--mute);font-size:14px;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:24px}
 footer p{margin:0 0 6px}
 </style>
 <section class="list panel" id="p-list" role="tabpanel"><div class="wrap">
   <div class="lhead"><h2 id="ltitle">뜨개 부스 전체</h2><span id="count"></span></div>
+  <p class="warn">각 부스 인스타 공지 요약이라 실제와 다를 수 있음 · 방문 전 부스 카드의 출처 확인</p>
   <div class="grid" id="grid"></div>
 </div></section>
 <style>
@@ -441,7 +444,7 @@ document.getElementById("ev").onclick=e=>{const b=e.target.closest("button[data-
 const sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),sbody=document.getElementById("sbody");
 const li=a=>a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
 const detail=b=>`<div class="bd" data-id="${b.id}"><div class="no">${b.no}</div><div class="bhead"><h3>${esc(b.name)}</h3><button type="button" class="fv${favs.includes(b.id)?" favon":""}" data-fav="${b.id}" aria-pressed="${favs.includes(b.id)}">${favs.includes(b.id)?"★ 찜함":"☆ 찜하기"}</button></div>${b.ig?`<div class="ig">@${esc(b.ig)}</div>`:""}<p class="intro">${esc(b.intro)}</p>
- ${b.ev.length?`<h4>이번 페어 이벤트·할인</h4>${li(b.ev)}`:""}${b.pr.length?`<h4>소개 상품</h4>${li(b.pr)}`:""}${b.note?`<p class="note">${esc(b.note)}</p>`:""}${(SRC[b.id]||[]).length?"<h4>출처</h4>":""}<ul>${(SRC[b.id]||[]).map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
+ ${b.ev.length?`<h4>이번 페어 이벤트·할인</h4>${li(b.ev)}`:""}${b.pr.length?`<h4>소개 상품</h4>${li(b.pr)}`:""}${b.note?`<p class="note">${esc(b.note)}</p>`:""}${(SRC[b.id]||[]).length?"<h4>출처</h4><p class=\"warn\">인스타 공지 요약이라 실제와 다를 수 있음 · 방문 전 출처 확인</p>":""}<ul>${(SRC[b.id]||[]).map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
  <div class="acts">${b.ig?`<a class="pri" href="https://www.instagram.com/${encodeURIComponent(b.ig)}/" target="_blank" rel="noopener">인스타그램</a>`:""}${b.links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}<button type="button" data-map="${b.no}">지도에서 보기</button></div></div>`;
 let lastFocus=null;
 const show=(bs,title)=>{lastFocus=document.activeElement;document.getElementById("shTitle").textContent=title;sbody.innerHTML=bs.map(detail).join("");sbody.scrollTop=0;sheet.classList.add("on");scrim.classList.add("on");document.getElementById("shClose").focus()};
