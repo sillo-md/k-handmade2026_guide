@@ -281,6 +281,7 @@ footer p{margin:0 0 6px}
 .rnav[hidden]{display:none}
 .fmap .rnav{--nc:#e0218a}
 .rnav .nb{touch-action:manipulation;-webkit-tap-highlight-color:transparent;flex:none;width:36px;min-height:40px;border:0;border-radius:9px;background:var(--cell);color:var(--ink,inherit);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.rnav .ncl{flex:none;width:30px;border:0;border-left:1px solid var(--line);background:none;color:var(--mute);font-size:15px;cursor:pointer;display:grid;place-items:center;margin-left:2px;padding:0}
 .rnav .nb:disabled{opacity:.35;cursor:default}
 .rnav .nt{min-width:0;padding:2px 4px;font-size:12px;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
 .rnav .cur{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
@@ -548,10 +549,10 @@ const solve=(start,nos)=>{const P=[start,...nos.filter(n=>n!==start)];const A=P.
 const cellR=no=>CELL[no]||(CELL[no]=cellOf(no));
 const ptOf=it=>it.ent?[ENTS[it.no][0],ENTS[it.no][1]]:pos(it.no);
 const setRing=(el,it)=>{if(!el||!it)return;let b;if(it.ent){const[ex,ey]=ENTS[it.no];b=[ex-40,ey-16,80,32,16]}else{const r=cellR(it.no);b=[r[1]-5,r[2]-5,r[3]+10,r[4]+10,6]}["x","y","width","height","rx"].forEach((k,i)=>el.setAttribute(k,b[i]))};
-const navHTML=(items,idx,isEnt)=>{const bd=i=>isEnt?(i===0?"현재":i):i+1;const lab=it=>it.ent?esc(it.label):`<b>${it.no}</b> ${esc(it.label)}`;const c=items[idx],n=items[idx+1];
-  return`<button type="button" class="nb" data-d="-1" aria-label="이전 부스"${idx<=0?" disabled":""}>‹</button><div class="nt"><div class="cur"${c.ent?"":` data-no="${c.no}"`}><span class="bd">${bd(idx)}</span>${lab(c)}</div><div class="nx">${n?"다음 · "+lab(n):"마지막 부스"}</div></div><button type="button" class="nb" data-d="1" aria-label="다음 부스"${n?"":" disabled"}>›</button>`};
-const updNav=(el,items,idx,isEnt)=>{if(!el.querySelector(".nt")){el.innerHTML=navHTML(items,idx,isEnt);return}
-  const t=document.createElement("div");t.innerHTML=navHTML(items,idx,isEnt);
+const navHTML=(items,idx,isEnt,cl)=>{const bd=i=>isEnt?(i===0?"현재":i):i+1;const lab=it=>it.ent?esc(it.label):`<b>${it.no}</b> ${esc(it.label)}`;const c=items[idx],n=items[idx+1];
+  return`<button type="button" class="nb" data-d="-1" aria-label="이전 부스"${idx<=0?" disabled":""}>‹</button><div class="nt"><div class="cur"${c.ent?"":` data-no="${c.no}"`}><span class="bd">${bd(idx)}</span>${lab(c)}</div><div class="nx">${n?"다음 · "+lab(n):"마지막 부스"}</div></div><button type="button" class="nb" data-d="1" aria-label="다음 부스"${n?"":" disabled"}>›</button>${cl?'<button type="button" class="ncl" aria-label="동선 닫고 전체 지도 보기">✕</button>':""}`};
+const updNav=(el,items,idx,isEnt,cl)=>{if(!el.querySelector(".nt")){el.innerHTML=navHTML(items,idx,isEnt,cl);return}
+  const t=document.createElement("div");t.innerHTML=navHTML(items,idx,isEnt,cl);
   const bs=el.querySelectorAll(".nb"),nbs=t.querySelectorAll(".nb");bs.forEach((b,i)=>{b.disabled=nbs[i].disabled});
   const c=el.querySelector(".cur"),nc=t.querySelector(".cur");c.innerHTML=nc.innerHTML;if(nc.dataset.no)c.dataset.no=nc.dataset.no;else delete c.dataset.no;
   el.querySelector(".nx").innerHTML=t.querySelector(".nx").innerHTML};
@@ -585,12 +586,13 @@ function drawPre(){document.querySelectorAll("#presets [data-pre]").forEach(b=>{
 document.getElementById("presets").onclick=e=>{const b=e.target.closest("[data-pre]");if(!b)return;const c=b.dataset.pre;const ids=preIds(c);if(actPre.has(c)){actPre.delete(c);ids.forEach(id=>manAdd.delete(id))}else{actPre.add(c);ids.forEach(id=>manDel.delete(id))}drawPicks();saveR()};
 const rres=document.getElementById("rres");
 const rnav=document.getElementById("rnav"),hintEl=document.getElementById("hint");
-const drawRNav=()=>{if(!rGo||!rItems.length){rnav.hidden=true;hintEl.style.display="";return}rnav.hidden=false;hintEl.style.display="none";updNav(rnav,rItems,rStep,rEnt)};
+const onRouteTab=()=>{const p=document.getElementById("p-route");return !!p&&!p.hidden};
+const drawRNav=()=>{const show=rGo&&rItems.length&&onRouteTab();["rpath","rsteps"].forEach(id=>{const g=document.getElementById(id);if(g)g.style.display=show?"":"none"});if(!show){rnav.hidden=true;hintEl.style.display="";return}rnav.hidden=false;hintEl.style.display="none";updNav(rnav,rItems,rStep,rEnt,true)};
 const focusR=()=>{const o=viewFor(rItems,rStep,ratio());vb.w=o.w;vb.h=o.w*ratio();vb.x=o.cx-o.w/2;vb.y=o.cy-vb.h/2-vb.h*.08;touched=true;setVB()};
 const setRStep=(n,focus)=>{if(!rItems.length)return;rStep=Math.max(0,Math.min(rItems.length-1,n));setRing(document.getElementById("rring"),rItems[rStep]);drawRNav();document.querySelectorAll("#rres li").forEach((li,k)=>li.classList.toggle("cur",k===rStep));saveR();if(focus)focusR()};
 const keepY=f=>{const y=scrollY;f();if(scrollY!==y)scrollTo(0,y);requestAnimationFrame(()=>{if(Math.abs(scrollY-y)>2)scrollTo(0,y)})};
 rnav.onmousedown=rnav.onpointerdown=e=>{if(e.target.closest(".nb"))e.preventDefault()};
-rnav.onclick=e=>{const b=e.target.closest(".nb");if(b){if(!b.disabled)keepY(()=>setRStep(rStep+(+b.dataset.d),true));return}const c=e.target.closest(".cur[data-no]");if(c)openNo(c.dataset.no)};
+rnav.onclick=e=>{if(e.target.closest(".ncl")){clearRoute();fit(HOME());return}const b=e.target.closest(".nb");if(b){if(!b.disabled)keepY(()=>setRStep(rStep+(+b.dataset.d),true));return}const c=e.target.closest(".cur[data-no]");if(c)openNo(c.dataset.no)};
 const clearRoute=()=>{document.getElementById("rpath").innerHTML="";document.getElementById("rsteps").innerHTML="";rres.innerHTML='<p class="sum">동선 생성 후 방문 순서 표시</p>';rGo=false;rItems=[];rStep=0;drawRNav();saveR()};
 const runRoute=restore=>{
   const sv=rstart.value;const nos=[...new Set([...rsel].map(id=>byId[id].no))];
@@ -679,7 +681,7 @@ updFab();
 
 /* tabs */
 const tabBtns=[...document.querySelectorAll('.tabs button')];
-const showTab=id=>{tabBtns.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===id));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==id);try{localStorage.setItem("knittab",id)}catch(e){}};
+const showTab=id=>{const was=typeof rnav!=="undefined"&&!rnav.hidden;tabBtns.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===id));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==id);if(typeof drawRNav==="function"){drawRNav();if(was&&rnav.hidden)fit(HOME());else if(!was&&!rnav.hidden&&rItems.length)focusR()}try{localStorage.setItem("knittab",id)}catch(e){}};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;showTab(b.dataset.t);const tb=document.querySelector('.tabs');if(innerWidth<1000){const top=tb.parentElement.querySelector('.panel:not([hidden])').getBoundingClientRect().top;if(top<barH()+52)window.scrollTo({top:scrollY+top-barH()-60})}};
 document.querySelector('.tabs').onkeydown=e=>{const i=tabBtns.indexOf(document.activeElement);if(i<0)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=tabBtns[(i+(e.key==="ArrowRight"?1:2))%3];n.focus();showTab(n.dataset.t)}};
 try{const t=localStorage.getItem("knittab");if(t&&document.getElementById(t))showTab(t)}catch(e){}
