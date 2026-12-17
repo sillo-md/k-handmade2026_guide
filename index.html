@@ -123,7 +123,7 @@ header p{margin:4px 0 0;font-size:15px;opacity:.92}
   <div class="mapbox" id="mapbox">
     <svg id="map" viewBox="0 0 1252 888" role="img" aria-label="코엑스 B홀 배치도와 뜨개 부스 위치"></svg>
     <div class="zoom"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zreset" aria-label="전체 보기" style="font-size:14px">전체</button></div>
-    <div class="hint" id="hint">두 손가락으로 확대·이동 · 빨간 칸 선택</div>
+    <div class="rnav" id="rnav" hidden></div><div class="hint" id="hint">두 손가락으로 확대·이동 · 빨간 칸 선택</div>
   </div>
   <div class="legend"><span><i style="background:var(--red)"></i>뜨개 부스</span><span><i style="background:#7b4fd6"></i>찜한 부스</span><span><i style="background:var(--cell)"></i>다른 부스</span><span><i style="background:#8fbf8a"></i>K-핸드 특별 주제관</span><span><i style="background:#f3a74f"></i>체험 클래스</span><span><i style="background:#83cfeb"></i>특별 기획전 「Welcome to 핸국」</span></div>
 </div></section>
@@ -277,6 +277,17 @@ footer p{margin:0 0 6px}
 .fmap .zoom{top:auto;bottom:8px;right:8px;grid-auto-flow:column}
 .fmap .zoom button{width:40px;height:40px;font-size:20px}
 .fp,.fs,.rp,.rs{pointer-events:none}
+.rnav{--nc:var(--blue);position:absolute;top:8px;left:8px;z-index:3;display:flex;align-items:stretch;gap:4px;max-width:calc(100% - 16px);background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.16)}
+.rnav[hidden]{display:none}
+.fmap .rnav{--nc:#e0218a}
+.rnav .nb{flex:none;width:36px;min-height:40px;border:0;border-radius:9px;background:var(--cell);color:var(--ink,inherit);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.rnav .nb:disabled{opacity:.35;cursor:default}
+.rnav .nt{min-width:0;padding:2px 4px;font-size:12px;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
+.rnav .cur{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.rnav .cur .bd{display:inline-block;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--nc);color:#fff;font-size:11px;line-height:20px;text-align:center;margin-right:5px;vertical-align:1px}
+.rnav .nx{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ring{stroke:var(--blue);stroke-width:3.5;pointer-events:none}.fmap .ring{stroke:#e0218a}
+.rres li.cur,.fol li.cur{background:var(--cell);border-radius:8px}
 .fp{fill:none;stroke:#e0218a;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
 .fs circle{fill:#e0218a;stroke:#fff;stroke-width:2}.fs text{font:700 11px "Noto Sans KR",sans-serif;fill:#fff}
 .fav-ov label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
@@ -293,7 +304,7 @@ footer p{margin:0 0 6px}
 <button class="fab" type="button" id="fab" aria-label="찜한 부스 동선 보기"><b>찜 동선</b><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2 0 3.3 1 4.4 2.5C12.1 6 13.4 5 15.4 5 19 5 21.1 8.6 19.6 11.9 17.5 16.4 12 21 12 21z"/></svg><em id="fabn" hidden>0</em></i></button>
 <div class="fav-ov" id="favov" role="dialog" aria-modal="true" aria-label="찜한 부스 동선" hidden><div class="in">
   <h2>찜한 부스 동선</h2>
-  <div class="fmap"><svg id="fmap" viewBox="150 10 1072 872" role="img" aria-label="찜한 부스 동선 지도"></svg><div class="zoom"><button type="button" id="fzin" aria-label="확대">+</button><button type="button" id="fzout" aria-label="축소">−</button><button type="button" id="fzreset" aria-label="전체 보기" style="font-size:14px">전체</button></div></div>
+  <div class="fmap"><svg id="fmap" viewBox="150 10 1072 872" role="img" aria-label="찜한 부스 동선 지도"></svg><div class="zoom"><button type="button" id="fzin" aria-label="확대">+</button><button type="button" id="fzout" aria-label="축소">−</button><button type="button" id="fzreset" aria-label="전체 보기" style="font-size:14px">전체</button></div><div class="rnav" id="fnav" hidden></div></div>
   <div id="fbody"></div>
 </div></div>
 <button class="fclose" type="button" id="fclose" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -323,7 +334,7 @@ const B = [
  {id:"d64",no:"D-64",name:"아란아일랜드",ig:"aranisland_",cat:["도구·부자재"],intro:"프로젝트백·뜨개도구 파우치 브랜드. 오른쪽 입구에서 E·D구역 사이로 직진",ev:["1주년(12/18) 기념 프로젝트백 50% 할인","뜨개도구 파우치 약 36% 할인","랜덤 단추 세트 5,000원"],pr:["프로젝트백, 니들롤, 코바늘 파우치, 단추"],note:"페어 기간(12/17–20) 공식 스마트스토어도 동일 할인",links:[["스토어","https://link.inpock.co.kr/aranisland"]]},
  {id:"e45",no:"E-45",name:"라벨랜드",ig:"la_bel.land",cat:["도구·부자재"],intro:"직조라벨·자수 라벨·라벨 케이스 전문",ev:[],pr:["직조라벨, 자수택, 라벨 케이스, 라벨 북마크"],note:"최근 게시물에 페어 공지 없음",links:[["홈페이지","https://www.la-belland.com"]]},
  {id:"e47",no:"E-47",name:"레어메이드",ig:"rare_made_",cat:["단추","도구·부자재"],intro:"단추·마커링·라벨 전문 숍",ev:["새 얀홀더 6종 첫 공개, 얀홀더 구매 시 얀홀더 파우치 증정","새 '냥냥 마커링' 첫 공개"],pr:["마커링 9종(냥냥, 슬림 핑크 곰돌이, 파스텔 등)","얀홀더: 구미베어·금붕어 미니, 트윙클 나비, 5컬러 도트, 플라워 휴대용, 스타도트 롱","크리스마스 직조라벨, 신상 단추"],note:"가격표 미공개",links:[["링크 모음","https://link.inpock.co.kr/raremade"]]},
- {id:"f21",no:"F-21",name:"컬러링얀",ig:"colouringyarn",cat:["실·원사"],intro:"포장·서비스를 줄여 가격을 낮춘 가성비 실 브랜드",ev:["페어 할인 없음","페어 실 와인딩 신청 시 와인딩비만 내고 택배 수령"],pr:["페어 기간·이후 예약 주문 가능(무료배송), 예약 주문 종료 후 가격 인상 예정"],links:[["스마트스토어","https://m.smartstore.naver.com/colouringyarn"]]},
+ {id:"f21",no:"F-21",name:"컬러링얀",ig:"colouringyarn",cat:["실·원사"],intro:"포장·서비스를 줄여 가격을 낮춘 가성비 실 브랜드",ev:["페어 실 와인딩 신청 시 와인딩비만 내고 택배 수령"],pr:["페어 기간·이후 예약 주문 가능(무료배송), 예약 주문 종료 후 가격 인상 예정"],links:[["스마트스토어","https://m.smartstore.naver.com/colouringyarn"]]},
  {id:"g02",no:"G-02",name:"리네아 할인마켓",ig:"linea__official",cat:["실·원사"],intro:"리네아뜨개실 할인마켓 부스. 메인 부스는 H-01",ev:["할인마켓 최대 90%: 산네스간 듀오 6,500원·트위드 11,000원(1볼), 스타메 35,000원·카프리셔스 25,000원(1팩)","아디·씨니트 바늘 세트 50,000원, 단품 바늘 5,000원 균일가","팩 단위 할인 품목은 낱볼 판매 없음"],pr:[],links:[["링크 모음","https://linkbio.co/linealinks"]]},
  {id:"g06",no:"G-06",name:"HAMANAKA(하마나카)",ig:"linea__official",cat:["실·원사"],intro:"리네아 운영 일본 하마나카 실 부스",ev:[],pr:["하마나카 실, 털몽치 제품"],links:[["링크 모음","https://linkbio.co/linealinks"]]},
  {id:"g12",no:"G-12",name:"마벨로타",ig:"knit_mabellota",cat:["도구·부자재"],intro:"세공사 핸드크래프트 뜨개 도구 브랜드",ev:["신제품·페어 한정 제품 판매, 품절 시 현장 예약 주문"],pr:["네잎클로버 컬렉션(리페어 코바늘, 크리스탈 대바늘 조임키) 등 뜨개 도구"],links:[["스토어","https://mkt.shopping.naver.com/link/682ac723efd7a65d5547d9ce"]]},
@@ -417,7 +428,7 @@ const CELL={};const pos=no=>{if(ENTS[no])return ENTS[no].slice(0,2);const r=CELL
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let favs=[];try{favs=JSON.parse(localStorage.getItem("knitfav")||"[]")}catch(e){}
 const saveFav=()=>{try{localStorage.setItem("knitfav",JSON.stringify(favs))}catch(e){}};
-const byId=Object.fromEntries(B.map(b=>[b.id,b]));
+const byId=Object.fromEntries(B.map(b=>[b.id,b]));favs=favs.filter(id=>byId[id]);
 const groups={};B.forEach(b=>(groups[b.no]=groups[b.no]||[]).push(b));
 
 /* map */
@@ -534,14 +545,21 @@ const solve=(start,nos)=>{const P=[start,...nos.filter(n=>n!==start)];const A=P.
   /* or-opt: move single stop */
   imp=true;while(imp){imp=false;for(let i=1;i<n;i++){const o=ord.slice();const v=o.splice(i,1)[0];let best=len(ord),bj=-1;for(let j=1;j<=o.length;j++){const t=[...o.slice(0,j),v,...o.slice(j)];const L2=len(t);if(L2<best-0.5){best=L2;bj=j}}if(bj>0){o.splice(bj,0,v);ord=o;imp=true}}}
   return{seq:ord.map(i=>P[i]),len:len(ord)}};
+const cellR=no=>CELL[no]||(CELL[no]=cellOf(no));
+const ptOf=it=>it.ent?[ENTS[it.no][0],ENTS[it.no][1]]:pos(it.no);
+const setRing=(el,it)=>{if(!el||!it)return;let b;if(it.ent){const[ex,ey]=ENTS[it.no];b=[ex-40,ey-16,80,32,16]}else{const r=cellR(it.no);b=[r[1]-5,r[2]-5,r[3]+10,r[4]+10,6]}["x","y","width","height","rx"].forEach((k,i)=>el.setAttribute(k,b[i]))};
+const navHTML=(items,idx,isEnt)=>{const bd=i=>isEnt?(i===0?"현재":i):i+1;const lab=it=>it.ent?esc(it.label):`<b>${it.no}</b> ${esc(it.label)}`;const c=items[idx],n=items[idx+1];
+  return`<button type="button" class="nb" data-d="-1" aria-label="이전 부스"${idx<=0?" disabled":""}>‹</button><div class="nt"><div class="cur"${c.ent?"":` data-no="${c.no}"`}><span class="bd">${bd(idx)}</span>${lab(c)}</div><div class="nx">${n?"다음 · "+lab(n):"마지막 부스"}</div></div><button type="button" class="nb" data-d="1" aria-label="다음 부스"${n?"":" disabled"}>›</button>`};
+const viewFor=(items,idx,Rr)=>{const a=ptOf(items[idx]),b=items[idx+1]?ptOf(items[idx+1]):a;const x0=Math.min(a[0],b[0]),x1=Math.max(a[0],b[0]),y0=Math.min(a[1],b[1]),y1=Math.max(a[1],b[1]);return{cx:(x0+x1)/2,cy:(y0+y1)/2,w:Math.max(380,(x1-x0)*1.5+90,((y1-y0)*1.5+90)/Rr)}};
 const PRE=["손염색실","실·원사","도구·부자재","단추","패키지·도안","인형·소품","찜한 부스"];
 const CATSALL=PRE.slice(0,6);
 let actPre=new Set(CATSALL),manAdd=new Set(),manDel=new Set(),rsel=new Set();
 let rstartV="AUTO";
-try{const r=JSON.parse(localStorage.getItem("knitroute")||"null");if(r){if(r.v===2){actPre=new Set(r.pre||[]);manAdd=new Set(r.add||[]);manDel=new Set(r.del||[])}}}catch(e){}
+let rGo=false,rStep=0,rItems=[],rEnt=false;
+try{const r=JSON.parse(localStorage.getItem("knitroute")||"null");if(r&&(r.v===2||r.v===3)){actPre=new Set(r.pre||[]);manAdd=new Set(r.add||[]);manDel=new Set(r.del||[]);if(r.v===3){rstartV=r.start||"AUTO";rGo=!!r.go;rStep=r.step|0}}}catch(e){}
 const inPre=b=>b.cat.some(c=>actPre.has(c))||(actPre.has("찜한 부스")&&favs.includes(b.id));
 const recalc=()=>{rsel=new Set(B.filter(b=>!manDel.has(b.id)&&(manAdd.has(b.id)||inPre(b))).map(b=>b.id))};recalc();
-const saveR=()=>{try{localStorage.setItem("knitroute",JSON.stringify({v:2,start:rstartV,pre:[...actPre],add:[...manAdd],del:[...manDel]}))}catch(e){}};
+const saveR=()=>{try{localStorage.setItem("knitroute",JSON.stringify({v:3,start:rstartV,go:rGo,step:rStep,pre:[...actPre],add:[...manAdd],del:[...manDel]}))}catch(e){}};
 const nosSorted=Object.keys(groups).sort((a,b)=>a[0]===b[0]?(+a.slice(2))-(+b.slice(2)):a<b?-1:1);
 const rstart=document.getElementById("rstart");
 const fillStart=()=>{const selNos=new Set([...rsel].map(id=>byId[id].no));if(rstartV!=="AUTO"&&!ENTS[rstartV]&&!groups[rstartV])rstartV="AUTO";
@@ -561,19 +579,27 @@ const preIds=c=>B.filter(x=>c==="찜한 부스"?favs.includes(x.id):x.cat.includ
 function drawPre(){document.querySelectorAll("#presets [data-pre]").forEach(b=>{const c=b.dataset.pre;const on=actPre.has(c);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=(on?"✓ ":"+ ")+c;b.disabled=c==="찜한 부스"&&!favs.length&&!on})}
 document.getElementById("presets").onclick=e=>{const b=e.target.closest("[data-pre]");if(!b)return;const c=b.dataset.pre;const ids=preIds(c);if(actPre.has(c)){actPre.delete(c);ids.forEach(id=>manAdd.delete(id))}else{actPre.add(c);ids.forEach(id=>manDel.delete(id))}drawPicks();saveR()};
 const rres=document.getElementById("rres");
-const clearRoute=()=>{document.getElementById("rpath").innerHTML="";document.getElementById("rsteps").innerHTML="";rres.innerHTML='<p class="sum">동선 생성 후 방문 순서 표시</p>'};
-document.getElementById("rgo").onclick=()=>{
+const rnav=document.getElementById("rnav"),hintEl=document.getElementById("hint");
+const drawRNav=()=>{if(!rGo||!rItems.length){rnav.hidden=true;hintEl.style.display="";return}rnav.hidden=false;hintEl.style.display="none";rnav.innerHTML=navHTML(rItems,rStep,rEnt)};
+const focusR=()=>{const o=viewFor(rItems,rStep,ratio());vb.w=o.w;vb.h=o.w*ratio();vb.x=o.cx-o.w/2;vb.y=o.cy-vb.h/2-vb.h*.08;touched=true;setVB()};
+const setRStep=(n,focus)=>{if(!rItems.length)return;rStep=Math.max(0,Math.min(rItems.length-1,n));setRing(document.getElementById("rring"),rItems[rStep]);drawRNav();document.querySelectorAll("#rres li").forEach((li,k)=>li.classList.toggle("cur",k===rStep));saveR();if(focus)focusR()};
+rnav.onclick=e=>{const b=e.target.closest(".nb");if(b){if(!b.disabled)setRStep(rStep+(+b.dataset.d),true);return}const c=e.target.closest(".cur[data-no]");if(c)openNo(c.dataset.no)};
+const clearRoute=()=>{document.getElementById("rpath").innerHTML="";document.getElementById("rsteps").innerHTML="";rres.innerHTML='<p class="sum">동선 생성 후 방문 순서 표시</p>';rGo=false;rItems=[];rStep=0;drawRNav();saveR()};
+const runRoute=restore=>{
   const sv=rstart.value;const nos=[...new Set([...rsel].map(id=>byId[id].no))];
-  if(!nos.filter(n=>n!==sv).length){rres.innerHTML='<p class="sum">방문 부스 1곳 이상 선택 필요</p>';return}
+  if(!nos.filter(n=>n!==sv).length){if(!restore)rres.innerHTML='<p class="sum">방문 부스 1곳 이상 선택 필요</p>';return}
   let res;if(sv==="AUTO"){const a=solve("ENT-L",nos),b=solve("ENT-R",nos);res=a.len<=b.len?a:b}else res=solve(sv,nos);
   const seq0=res.seq,start=seq0[0],isEnt=!!ENTS[start],seq=isEnt?seq0.slice(1):seq0;
   let pts=[];for(let i=1;i<seq0.length;i++){const l=legPts(acc(seq0[i-1]),acc(seq0[i]));pts.push(...(i>1?l.slice(1):l))}
   const conn=seq.map(no=>{const[ax,ay]=acc(no);const[x,y]=pos(no);return`M${ax} ${ay}L${x} ${y}`}).join("");
-  document.getElementById("rpath").innerHTML=`<polyline class="rp" points="${pts.map(p=>p.join(",")).join(" ")}"/><path class="rp" style="stroke-width:2" d="${conn}"/>${isEnt?`<g class="rs"><rect x="${ENTS[start][0]-34}" y="${ENTS[start][1]-12}" width="68" height="24" rx="12" fill="var(--blue)"/><text x="${ENTS[start][0]}" y="${ENTS[start][1]+4.5}" text-anchor="middle" style="font-size:13px">현재</text></g>`:""}`;
+  rItems=seq0.map(no=>ENTS[no]?{no,ent:true,label:ENTS[no][2]}:{no,label:groups[no].map(b=>b.name).join(" · ")});rEnt=isEnt;rGo=true;
+  document.getElementById("rpath").innerHTML=`<polyline class="rp" points="${pts.map(p=>p.join(",")).join(" ")}"/><path class="rp" style="stroke-width:2" d="${conn}"/>${isEnt?`<g class="rs"><rect x="${ENTS[start][0]-34}" y="${ENTS[start][1]-12}" width="68" height="24" rx="12" fill="var(--blue)"/><text x="${ENTS[start][0]}" y="${ENTS[start][1]+4.5}" text-anchor="middle" style="font-size:13px">현재</text></g>`:""}<rect id="rring" class="ring" fill="none"/>`;
   document.getElementById("rsteps").innerHTML=seq.map((no,i)=>{const r=CELL[no];const cx=r[1]+r[3]-1,cy=r[2]+1;return`<g class="rs"><circle cx="${cx}" cy="${cy}" r="8.5"/><text x="${cx}" y="${cy+3.8}" text-anchor="middle">${i+1}</text></g>`}).join("");
   const selNos=new Set(nos);rres.innerHTML=`<p class="sum">방문 순서 · ${seq.length}곳</p><ol>${isEnt?`<li><i style="font-size:12px">현재</i><span>${ENTS[start][2]}</span></li>`:""}${seq.map((no,i)=>`<li><i>${i+1}</i><button type="button" data-no="${no}"><b>${no}</b>${esc(groups[no].map(b=>b.name).join(" · "))}${selNos.has(no)?"":" (현재 위치)"}</button></li>`).join("")}</ol><div class="acts"><button type="button" id="rclear">동선 지우기</button></div>`;
-  fit(HOME());const mb=document.getElementById("mapbox");window.scrollTo({top:mb.getBoundingClientRect().top+scrollY-(barH()+8),behavior:"smooth"});
+  setRStep(restore?rStep:0,false);
+  if(!restore){fit(HOME());const mb=document.getElementById("mapbox");window.scrollTo({top:mb.getBoundingClientRect().top+scrollY-(barH()+8),behavior:"smooth"})}
 };
+document.getElementById("rgo").onclick=()=>runRoute(false);
 rres.onclick=e=>{if(e.target.closest("#rclear")){clearRoute();return}const b=e.target.closest("[data-no]");if(b)openNo(b.dataset.no)};
 drawPicks();
 
@@ -597,7 +623,7 @@ const mkZoom=(sv,home,onView)=>{const v={x:0,y:0,w:W0,h:H0};
   const up=e=>{pt.delete(e.pointerId);if(pt.size<2)p0=null};
   sv.addEventListener("pointerup",e=>{const t=dT;up(e);if(t&&mv<8)sv.dispatchEvent(new CustomEvent("tapno",{detail:t.dataset.no}))});
   sv.addEventListener("pointercancel",up);
-  return{fit,set,zin:()=>zAt(.7,...mid()),zout:()=>zAt(1.4,...mid()),v};
+  return{fit,set,to:(cx,cy,w)=>{v.w=w;const h=w*rat();v.x=cx-w/2;v.y=cy-h/2-h*.08;set()},zin:()=>zAt(.7,...mid()),zout:()=>zAt(1.4,...mid()),v};
 };
 /* favorite route overlay */
 const fab=document.getElementById("fab"),favov=document.getElementById("favov"),fmap=document.getElementById("fmap"),fbody=document.getElementById("fbody");
@@ -606,10 +632,18 @@ const fz=mkZoom(fmap,[150,10,1072,872],fLbl);
 document.getElementById("fzin").onclick=fz.zin;document.getElementById("fzout").onclick=fz.zout;document.getElementById("fzreset").onclick=fz.fit;
 fmap.addEventListener("tapno",e=>show(groups[e.detail],"부스 정보"));
 const updFab=()=>{const n=document.getElementById("fabn");n.hidden=!favs.length;n.textContent=favs.length};
-let fStartSel="AUTO";
+let fStartSel="AUTO",fStep=0,fItems=[],fEnt=false;
+try{const q=JSON.parse(localStorage.getItem("knitfav2")||"null");if(q){fStartSel=q.start||"AUTO";fStep=q.step|0}}catch(x){}
+const saveF=()=>{try{localStorage.setItem("knitfav2",JSON.stringify({start:fStartSel,step:fStep}))}catch(x){}};
+const fnavEl=document.getElementById("fnav");
+const drawFNav=()=>{if(!fItems.length){fnavEl.hidden=true;return}fnavEl.hidden=false;fnavEl.innerHTML=navHTML(fItems,fStep,fEnt)};
+const markF=()=>document.querySelectorAll("#fbody .fol li").forEach((li,k)=>li.classList.toggle("cur",k===fStep));
+const focusF=()=>{const r=fmap.getBoundingClientRect();const o=viewFor(fItems,fStep,r.width?r.height/r.width:.8);fz.to(o.cx,o.cy,o.w)};
+const setFStep=(n,focus)=>{if(!fItems.length)return;fStep=Math.max(0,Math.min(fItems.length-1,n));setRing(fmap.querySelector("#fring"),fItems[fStep]);drawFNav();markF();saveF();if(focus)focusF()};
+fnavEl.onclick=e=>{const b=e.target.closest(".nb");if(b){if(!b.disabled)setFStep(fStep+(+b.dataset.d),true);return}const c=e.target.closest(".cur[data-no]");if(c)show(groups[c.dataset.no],"부스 정보")};
 const drawFav=()=>{const nos=[...new Set(favs.map(id=>byId[id]&&byId[id].no).filter(Boolean))];
   let g='<g color="currentColor">'+base+'</g>';
-  if(!nos.length){fmap.innerHTML=g;fbody.innerHTML='<p class="fempty">찜한 부스 없음 · 부스 목록이나 카드에서 ☆를 눌러 찜하면 여기서 동선을 바로 볼 수 있어요</p>';return}
+  if(!nos.length){fItems=[];drawFNav();fmap.innerHTML=g;fbody.innerHTML='<p class="fempty">찜한 부스 없음 · 부스 목록이나 카드에서 ☆를 눌러 찜하면 여기서 동선을 바로 볼 수 있어요</p>';return}
   if(fStartSel!=="AUTO"&&!ENTS[fStartSel]&&!groups[fStartSel])fStartSel="AUTO";
   let res;if(fStartSel==="AUTO"){const a=solve("ENT-L",nos),b=solve("ENT-R",nos);res=a.len<=b.len?a:b}else res=solve(fStartSel,nos);
   const seq=res.seq,start=seq[0],isEnt=!!ENTS[start];
@@ -619,17 +653,17 @@ const drawFav=()=>{const nos=[...new Set(favs.map(id=>byId[id]&&byId[id].no).fil
   if(pts.length)g+=`<polyline class="fp" points="${pts.map(p=>p.join(",")).join(" ")}"/>`+stops.map(no=>{const[ax,ay]=acc(no);const[x,y]=pos(no);return`<path class="fp" style="stroke-width:3" d="M${ax} ${ay}L${x} ${y}"/>`}).join("");
   if(isEnt){const[ex,ey]=ENTS[start];g+=`<g class="fs"><rect x="${ex-34}" y="${ey-12}" width="68" height="24" rx="12" fill="#e0218a"/><text x="${ex}" y="${ey+4.5}" text-anchor="middle">현재</text></g>`}
   g+=stops.map((no,i)=>{const r=CELL[no];const cx=r[1]+r[3]-1,cy=r[2]+1;return`<g class="fs"><circle cx="${cx}" cy="${cy}" r="10"/><text x="${cx}" y="${cy+4}" text-anchor="middle">${i+1}</text></g>`}).join("");
-  g+=`<g id="flbl" class="lblg">${stops.map(no=>{const r=CELL[no];const bs=nos.includes(no)?groups[no].filter(b=>favs.includes(b.id)):groups[no];return`<text class="lbl" x="${r[1]+r[3]/2}" data-y="${r[2]}" y="${r[2]}" text-anchor="middle">${esc(bs.length>1?bs[0].name+" 외 "+(bs.length-1):bs[0].name)}</text>`}).join("")}</g>`;
-  fmap.innerHTML=g;fLbl(fz.v);
+  g+='<rect id="fring" class="ring" fill="none"/>';g+=`<g id="flbl" class="lblg">${stops.map(no=>{const r=CELL[no];const bs=nos.includes(no)?groups[no].filter(b=>favs.includes(b.id)):groups[no];return`<text class="lbl" x="${r[1]+r[3]/2}" data-y="${r[2]}" y="${r[2]}" text-anchor="middle">${esc(bs.length>1?bs[0].name+" 외 "+(bs.length-1):bs[0].name)}</text>`}).join("")}</g>`;
+  fItems=seq.map(no=>ENTS[no]?{no,ent:true,label:ENTS[no][2]}:{no,label:(nos.includes(no)?groups[no].filter(b=>favs.includes(b.id)):groups[no]).map(b=>b.name).join(" · ")});fEnt=isEnt;fStep=Math.max(0,Math.min(fItems.length-1,fStep));fmap.innerHTML=g;fLbl(fz.v);setRing(fmap.querySelector("#fring"),fItems[fStep]);drawFNav();
   const opt=(v,t)=>`<option value="${v}"${v===fStartSel?" selected":""}>${esc(t)}</option>`;
   const favNos=nosSorted.filter(n=>nos.includes(n)),others=nosSorted.filter(n=>!nos.includes(n));
   const sel=`<label for="fstart">내 현재 위치</label><select id="fstart">${opt("AUTO","동선이 짧은 출입구 (자동)")}${opt("ENT-L","왼쪽 출입구")}${opt("ENT-R","오른쪽 출입구")}<optgroup label="찜한 부스">${favNos.map(n=>opt(n,n+" "+groups[n].map(b=>b.name).join(" · "))).join("")}</optgroup><optgroup label="다른 뜨개 부스">${others.map(n=>opt(n,n+" "+groups[n].map(b=>b.name).join(" · "))).join("")}</optgroup></select>`;
   const head=isEnt?`<li><i>현재</i><span>${ENTS[start][2]}</span></li>`:"";
-  fbody.innerHTML=sel+`<ol class="fol">${head}${stops.map((no,i)=>`<li><i>${i+1}</i><button type="button" data-no="${no}"><b>${no}</b>${esc((nos.includes(no)?groups[no].filter(b=>favs.includes(b.id)):groups[no]).map(b=>b.name).join(" · "))}${nos.includes(no)?"":" (현재 위치)"}</button></li>`).join("")}</ol>`};
-fbody.onchange=e=>{if(e.target.id==="fstart"){fStartSel=e.target.value;drawFav()}};
+  fbody.innerHTML=sel+`<ol class="fol">${head}${stops.map((no,i)=>`<li><i>${i+1}</i><button type="button" data-no="${no}"><b>${no}</b>${esc((nos.includes(no)?groups[no].filter(b=>favs.includes(b.id)):groups[no]).map(b=>b.name).join(" · "))}${nos.includes(no)?"":" (현재 위치)"}</button></li>`).join("")}</ol>`;markF()};
+fbody.onchange=e=>{if(e.target.id==="fstart"){fStartSel=e.target.value;fStep=0;saveF();drawFav();focusF()}};
 
 fbody.onclick=e=>{const b=e.target.closest("[data-no]");if(b)show(groups[b.dataset.no],"부스 정보")};
-fab.onclick=()=>{favov.hidden=false;drawFav();fz.fit();fab.hidden=true;document.body.style.overflow="hidden";document.getElementById("fclose").focus()};
+fab.onclick=()=>{favov.hidden=false;drawFav();if(fStep>0)focusF();else fz.fit();fab.hidden=true;document.body.style.overflow="hidden";document.getElementById("fclose").focus()};
 const closeFav=()=>{favov.hidden=true;fab.hidden=false;document.body.style.overflow="";fab.focus()};
 document.getElementById("fclose").onclick=closeFav;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!favov.hidden&&!sheet.classList.contains("on"))closeFav()});
@@ -645,7 +679,7 @@ const barEl=document.querySelector(".bar");const barH=()=>barEl.getBoundingClien
 const setBar=()=>document.documentElement.style.setProperty("--barH",barH()+"px");setBar();
 let touched=false;["pointerdown","wheel"].forEach(t=>svg.addEventListener(t,()=>touched=true,{passive:true}));document.querySelector(".zoom").addEventListener("click",()=>touched=true);
 const rob=new ResizeObserver(()=>{setBar();touched?setVB():fit(HOME())});rob.observe(barEl);rob.observe(svg);
-render();fit(HOME());fromHash();
+render();fit(HOME());fromHash();if(rGo)runRoute(true);
 }
 
 /* one finger scrolls the page; two fingers move/zoom the map */
